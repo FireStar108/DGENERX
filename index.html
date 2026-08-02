@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGENERX Chem Tech — полимерные материалы специального назначения</title>
+<meta name="description" content="Разработка и производство полимерных материалов специального назначения: герметики, мастики, наливные полы, полимочевины, шпатлёвки. Подбор состава под задачу, техническое сопровождение объекта.">
+<link rel="icon" href="../retail.dgenerx.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css?v=3">
+</head>
+<body>
+
+<!-- ============================ Шапка ============================ -->
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><img src="assets/img/logo.png" alt="DGENERX"></span>
+      <span class="logo-txt">
+        <strong>DGENERX</strong>
+        <span>Chem Tech</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <div class="nav-item has-mega">
+        <div class="nav-link">Каталог <i class="chev"></i></div>
+      </div>
+      <a class="nav-link" href="catalog.html?cat=Полимерные%20решения">Решения</a>
+      <a class="nav-link" href="#expert">Экспертиза</a>
+      <a class="nav-link" href="#consult">Подбор состава</a>
+      <a class="nav-link" href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="head-acts">
+      <div class="head-slot">
+        <a class="head-phone" href="tel:88001008047">
+          <b>8 (800) 100-80-47</b>
+          <span>Ежедневно, 24/7</span>
+        </a>
+      <form class="head-search" id="head-search" role="search">
+        <input type="search" id="search-input" placeholder="Поиск по каталогу" autocomplete="off">
+      </form>
+      </div>
+      <button class="icon-btn" id="search-btn" aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.5L6 6z"/><path d="M6 6 5.2 3H3"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<div class="mega" id="mega"></div>
+
+<!-- ============================ Обложка ============================ -->
+<section class="hero" data-grid>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <div class="hero-badge reveal"><b>С 2014</b> Российский научно-производственный технопарк</div>
+      <h1 class="h-display reveal" data-delay="1">
+        Полимеры для<br><span class="accent">ответственных объектов</span>
+      </h1>
+      <p class="lead reveal" data-delay="2">
+        Разрабатываем и производим материалы специального назначения: герметики, мастики,
+        наливные полы, полимочевины и защитные покрытия. Подбираем состав под конкретные
+        условия эксплуатации и сопровождаем объект до сдачи.
+      </p>
+      <div class="hero-cta reveal" data-delay="3">
+        <a class="btn btn-primary" href="catalog.html">
+          Открыть каталог
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-white" href="#consult">Подобрать состав</a>
+      </div>
+
+      <div class="hero-stats reveal" data-delay="4">
+        <div class="stat"><b><span data-count="304">0</span></b><span>позиций в каталоге</span></div>
+        <div class="stat"><b><span data-count="19">0</span></b><span>товарных групп</span></div>
+        <div class="stat"><b><span data-count="12">0</span>&nbsp;лет</b><span>в отрасли</span></div>
+        <div class="stat"><b>24/7</b><span>техподдержка</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-ring r1"></div>
+      <div class="hero-ring r2"></div>
+      <div class="hero-ring r3"></div>
+      <div class="hero-plate">
+        <img class="hero-product" src="assets/img/hero-product.png" alt="Полимерный материал DGENERX">
+      </div>
+      <div class="hero-chip c1" data-side="l">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Собственная лаборатория
+      </div>
+      <div class="hero-chip c2">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.6 9 9 5.2-.4 9-4 9-9V7z"/></svg>
+        Паспорт качества на партию
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Листайте</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ============================ Бегущая строка ============================ -->
+<div class="ticker">
+  <div class="ticker-row">
+    <span>Герметики</span><span>Наливные полы</span><span>Полимочевины</span><span>Мастики</span>
+    <span>Шпатлёвки</span><span>Колеровочные пасты</span><span>Пропитки</span><span>Гидроизоляция</span>
+    <span>Герметики</span><span>Наливные полы</span><span>Полимочевины</span><span>Мастики</span>
+    <span>Шпатлёвки</span><span>Колеровочные пасты</span><span>Пропитки</span><span>Гидроизоляция</span>
+  </div>
+</div>
+
+<!-- ============================ Направления ============================ -->
+<section class="section" id="directions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Направления</div>
+        <h2 class="h-1" style="margin-top:14px">Четыре продуктовых блока</h2>
+        <p class="lead">От готовых материалов до комплектных решений под конкретную задачу
+          — каждая группа закрыта линейкой составов разной химической основы.</p>
+      </div>
+      <a class="btn btn-ghost" href="catalog.html">Весь каталог</a>
+    </div>
+
+    <div class="dir-grid" id="dir-grid"></div>
+  </div>
+</section>
+
+<!-- ============================ Хиты каталога ============================ -->
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Каталог</div>
+        <h2 class="h-1" style="margin-top:14px">Чаще всего заказывают</h2>
+      </div>
+    </div>
+
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="prod-grid" id="hits"></div>
+
+    <div style="text-align:center;margin-top:44px" class="reveal">
+      <a class="btn btn-primary" href="catalog.html">
+        Смотреть все 304 позиции
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Преимущества ============================ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Почему мы</div>
+        <h2 class="h-1" style="margin-top:14px">Инженерный подход,<br>а не продажа банок</h2>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="feat-num">01</div>
+        <h3>Подбор под условия</h3>
+        <p>Технолог уточняет основание, нагрузки, температурный режим и химическую среду —
+          и только затем предлагает состав. Ошибка на этом этапе стоит дороже самого материала.</p>
+      </div>
+      <div class="feat reveal" data-delay="1">
+        <div class="feat-num">02</div>
+        <h3>Партия с паспортом</h3>
+        <p>Каждая партия сопровождается паспортом качества и протоколом испытаний.
+          Хранится рецептура — повторный заказ через год будет тем же материалом.</p>
+      </div>
+      <div class="feat reveal" data-delay="2">
+        <div class="feat-num">03</div>
+        <h3>Сопровождение объекта</h3>
+        <p>Шефмонтаж, входной контроль основания, помощь на старте нанесения.
+          Связь с технологом — в любой день, включая выходные.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Экспертиза ============================ -->
+<section class="section soft" id="expert">
+  <div class="wrap expert">
+    <div class="reveal">
+      <div class="eyebrow">Экспертиза</div>
+      <h2 class="h-1" style="margin:14px 0 18px">Наш опыт<br>в вашем распоряжении</h2>
+      <p class="lead">Технолог подключается на этапе подбора и остаётся на связи на этапе применения.
+        Это бесплатно и не зависит от объёма заказа.</p>
+      <ul class="expert-list">
+        <li>Расчёт расхода и толщины слоя под ваш объект</li>
+        <li>Проверка совместимости с существующим покрытием</li>
+        <li>Технологическая карта нанесения</li>
+        <li>Разбор нештатных ситуаций на объекте</li>
+      </ul>
+      <a class="btn btn-primary" href="#consult">
+        Задать вопрос технологу
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="stat-panel reveal" data-delay="1">
+      <div class="ring" data-value="96">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#e6eaf0" stroke-width="7"></circle>
+          <circle class="ring-line" cx="60" cy="60" r="52" fill="none" stroke="#0a5ff0"
+                  stroke-width="7" stroke-linecap="round"></circle>
+        </svg>
+        <div class="ring-mid">
+          <b><span data-count="96">0</span>%</b>
+          <span>довольных клиентов</span>
+        </div>
+      </div>
+
+      <ul class="stat-list">
+        <li><b><span data-count="1800">0</span>+</b><span>клиентов с 2014 года</span></li>
+        <li><b><span data-count="88">0</span>%</b><span>заказывают повторно</span></li>
+        <li><b><span data-count="15">0</span>&nbsp;мин</b><span>средний ответ технолога</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Заявка ============================ -->
+<section class="section" id="consult">
+  <div class="wrap">
+    <div class="cta reveal" data-grid>
+      <div class="eyebrow" style="color:#fff;justify-content:center">Подбор состава</div>
+      <h2 class="h-1" style="margin-top:16px">Опишите задачу — предложим решение</h2>
+      <p>Ответим в течение 15 минут в рабочее время. Расчёт расхода и подбор материала — бесплатно.</p>
+      <div class="cta-btns">
+        <a class="btn btn-white" href="tel:88001008047">8 (800) 100-80-47</a>
+        <a class="btn btn-primary" href="mailto:welcome@dgenerx.com" style="background:rgba(255,255,255,0.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.35)">welcome@dgenerx.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Подвал ============================ -->
+<footer class="footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark"><img src="assets/img/logo.png" alt="DGENERX"></span>
+          <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
+        </a>
+        <p>Российский научно-производственный технопарк химии и экологии.
+          Официальный магазин для заказов физических лиц.</p>
+      </div>
+
+      <div>
+        <h5>Каталог</h5>
+        <div id="footer-cats"></div>
+      </div>
+
+      <div>
+        <h5>Покупателю</h5>
+        <a href="../retail.dgenerx.com/delivery.html">Доставка</a>
+        <a href="../retail.dgenerx.com/payment.html">Оплата</a>
+        <a href="../retail.dgenerx.com/return.html">Возврат</a>
+        <a href="../retail.dgenerx.com/guarantee.html">Гарантия</a>
+      </div>
+
+      <div class="footer-contact">
+        <h5>Связь</h5>
+        <b>8 (800) 100-80-47</b>
+        <span>Ежедневно, круглосуточно</span>
+        <a href="mailto:welcome@dgenerx.com">welcome@dgenerx.com</a>
+        <a href="https://t.me/" target="_blank">Telegram</a>
+        <a href="https://wa.me/78001008047" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="footer-bot">
+      <div>© 2026 DGENERX Chem Tech. Все права защищены.</div>
+      <div><a href="../retail.dgenerx.com/privacy.html" style="display:inline">Политика конфиденциальности</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ Корзина ============================ -->
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Корзина</h3>
+    <button class="icon-btn" id="cart-close" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot">
+    <div id="cart-summary">
+      <div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div>
+    </div>
+    <button class="btn btn-primary" id="to-form">Оформить заявку</button>
+    <form class="order-form" id="order-form">
+      <input type="text" id="f-name" placeholder="Ваше имя" required>
+      <input type="tel" id="f-phone" placeholder="Телефон" required>
+      <textarea id="f-comment" rows="2" placeholder="Комментарий к заказу"></textarea>
+      <button class="btn btn-primary" type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.
+        Менеджер свяжется для подтверждения состава заказа и оплаты.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script src="assets/js/grid-fx.js?v=3"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js?v=3"></script>
+<script>
+(function () {
+  var P = window.PRODUCTS, D = window.DG, tree = D.tree;
+
+  var ICONS = {
+    'Полимерные материалы': '<path d="M9 2h6M10 2v5.5L4.8 18A2.8 2.8 0 0 0 7.3 22h9.4a2.8 2.8 0 0 0 2.5-4L14 7.5V2"/><path d="M7 15h10"/>',
+    'Полимерные решения':   '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+    'Полимерные наборы':    '<path d="M3 7h18v13H3z"/><path d="M3 11h18M9 7V4h6v3M9 11v9M15 11v9"/>',
+    'Расходники и добавки': '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>'
+  };
+
+  var DESCR = {
+    'Полимерные материалы': 'Базовая линейка: герметики, мастики, полы, полимочевины, шпатлёвки под любые основания.',
+    'Полимерные решения':   'Готовые системы под отраслевую задачу — от архитектурного бетона до чистых помещений.',
+    'Полимерные наборы':    'Комплекты с рассчитанными пропорциями: наливные полы и гидроизоляция под ключ.',
+    'Расходники и добавки': 'Модификаторы, колеровочные пасты, СИЗ и инструмент для корректного нанесения.'
+  };
+
+  var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
+
+  // ----- карточки направлений -----
+  document.getElementById('dir-grid').innerHTML = ORDER.filter(function (c) { return tree[c]; })
+    .map(function (c, i) {
+      var n = P.filter(function (p) { return p.cat === c; }).length;
+      return '<a class="dir-card reveal" data-delay="' + i + '" href="catalog.html?cat=' + encodeURIComponent(c) + '">' +
+        '<span class="dir-ico"><svg viewBox="0 0 24 24">' + ICONS[c] + '</svg></span>' +
+        '<div class="dir-count">' + n + ' позиций · ' + Object.keys(tree[c]).length + ' групп</div>' +
+        '<h3>' + D.esc(c) + '</h3>' +
+        '<p>' + DESCR[c] + '</p>' +
+        '<span class="dir-go">Перейти →</span></a>';
+    }).join('');
+
+  D.observe(document.getElementById('dir-grid'));
+
+  // ----- табы и хиты -----
+  var tabsHost = document.getElementById('tabs');
+  var hits = document.getElementById('hits');
+
+  var render = function (cat) {
+    var out = [];
+    if (cat === 'all') {
+      // round-robin по направлениям, максимум 2 позиции из одной группы
+      var buckets = ORDER.map(function (c) { return P.filter(function (p) { return p.cat === c; }); });
+      var used = {}, i = 0;
+      while (out.length < 8 && i < 60) {
+        buckets.forEach(function (b) {
+          if (out.length >= 8) return;
+          var p = b[i];
+          if (!p) return;
+          var k = p.cat + '|' + (p.sub || '');
+          if ((used[k] || 0) >= 2) return;
+          used[k] = (used[k] || 0) + 1;
+          out.push(p);
+        });
+        i++;
+      }
+    } else {
+      var list = P.filter(function (p) { return p.cat === cat; });
+      var u2 = {};
+      list.forEach(function (p) {
+        var k = p.sub || '—';
+        if ((u2[k] || 0) < 2 && out.length < 8) { u2[k] = (u2[k] || 0) + 1; out.push(p); }
+      });
+      if (out.length < 8) out = list.slice(0, 8);
+    }
+    hits.innerHTML = out.map(D.card).join('');
+    D.observe(hits);
+  };
+
+  tabsHost.innerHTML = ['all'].concat(ORDER.filter(function (c) { return tree[c]; }))
+    .map(function (c, i) {
+      return '<button class="tab' + (i === 0 ? ' on' : '') + '" data-cat="' + D.esc(c) + '">' +
+        (c === 'all' ? 'Все' : D.esc(c)) + '</button>';
+    }).join('');
+
+  tabsHost.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    tabsHost.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+    t.classList.add('on');
+    render(t.dataset.cat);
+  });
+
+  render('all');
+
+  // ----- категории в подвале -----
+  document.getElementById('footer-cats').innerHTML = ORDER.filter(function (c) { return tree[c]; })
+    .map(function (c) {
+      return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>';
+    }).join('');
+})();
+</script>
+</body>
+</html>

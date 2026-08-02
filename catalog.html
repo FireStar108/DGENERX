@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — DGENERX Chem Tech</title>
+<meta name="description" content="Каталог полимерных материалов DGENERX: герметики, мастики, наливные полы, полимочевины, шпатлёвки, колеровочные пасты и расходники.">
+<link rel="icon" href="../retail.dgenerx.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css?v=3">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><img src="assets/img/logo.png" alt="DGENERX"></span>
+      <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
+    </a>
+
+    <nav class="nav">
+      <div class="nav-item has-mega"><div class="nav-link">Каталог <i class="chev"></i></div></div>
+      <a class="nav-link" href="catalog.html?cat=Полимерные%20решения">Решения</a>
+      <a class="nav-link" href="index.html#expert">Экспертиза</a>
+      <a class="nav-link" href="index.html#consult">Подбор состава</a>
+      <a class="nav-link" href="index.html#contacts">Контакты</a>
+    </nav>
+
+    <div class="head-acts">
+      <div class="head-slot">
+        <a class="head-phone" href="tel:88001008047">
+          <b>8 (800) 100-80-47</b>
+          <span>Ежедневно, 24/7</span>
+        </a>
+      <form class="head-search" id="head-search" role="search">
+        <input type="search" id="search-input" placeholder="Поиск по каталогу" autocomplete="off">
+      </form>
+      </div>
+      <button class="icon-btn" id="search-btn" aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.5L6 6z"/><path d="M6 6 5.2 3H3"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<div class="mega" id="mega"></div>
+
+<section class="page-head" data-grid>
+  <div class="wrap">
+    <div class="crumbs-row">
+      <button class="back-btn" id="back-btn" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад</button>
+      <div class="crumbs">
+        <a href="index.html">Главная</a><span>/</span><span id="crumb-cat">Каталог</span>
+      </div>
+    </div>
+    <h1 class="h-1" id="page-title">Каталог материалов</h1>
+    <p class="lead" id="page-sub">304 позиции в 19 товарных группах. Подбор состава под задачу — бесплатно.</p>
+  </div>
+</section>
+
+<div class="wrap catalog">
+  <aside class="filters">
+    <h4>Направление</h4>
+    <div id="f-cats"></div>
+    <h4>Группа</h4>
+    <div id="f-subs"></div>
+    <h4>Цена до</h4>
+    <div class="f-range">
+      <input type="range" id="f-price" min="990" max="68770" step="10" value="68770">
+      <div class="f-range-val"><span>990 ₽</span><b id="f-price-val">68 770 ₽</b></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="f-reset" style="width:100%;margin-top:22px">Сбросить фильтры</button>
+  </aside>
+
+  <main>
+    <div class="cat-top">
+      <div class="cat-found" id="found"></div>
+      <select class="sort" id="sort">
+        <option value="pop">Сначала популярные</option>
+        <option value="cheap">Сначала дешёвые</option>
+        <option value="exp">Сначала дорогие</option>
+        <option value="az">По названию</option>
+      </select>
+    </div>
+
+    <div class="prod-grid" id="grid"></div>
+    <div class="load-more" id="more-wrap">
+      <button class="btn btn-ghost" id="more">Показать ещё</button>
+    </div>
+  </main>
+</div>
+
+<footer class="footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark"><img src="assets/img/logo.png" alt="DGENERX"></span>
+          <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
+        </a>
+        <p>Российский научно-производственный технопарк химии и экологии.</p>
+      </div>
+      <div><h5>Каталог</h5><div id="footer-cats"></div></div>
+      <div>
+        <h5>Покупателю</h5>
+        <a href="../retail.dgenerx.com/delivery.html">Доставка</a>
+        <a href="../retail.dgenerx.com/payment.html">Оплата</a>
+        <a href="../retail.dgenerx.com/return.html">Возврат</a>
+        <a href="../retail.dgenerx.com/guarantee.html">Гарантия</a>
+      </div>
+      <div class="footer-contact">
+        <h5>Связь</h5>
+        <b>8 (800) 100-80-47</b><span>Ежедневно, круглосуточно</span>
+        <a href="mailto:welcome@dgenerx.com">welcome@dgenerx.com</a>
+      </div>
+    </div>
+    <div class="footer-bot"><div>© 2026 DGENERX Chem Tech</div></div>
+  </div>
+</footer>
+
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Корзина</h3>
+    <button class="icon-btn" id="cart-close" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot">
+    <div id="cart-summary"><div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div></div>
+    <button class="btn btn-primary" id="to-form">Оформить заявку</button>
+    <form class="order-form" id="order-form">
+      <input type="text" id="f-name" placeholder="Ваше имя" required>
+      <input type="tel" id="f-phone" placeholder="Телефон" required>
+      <textarea id="f-comment" rows="2" placeholder="Комментарий к заказу"></textarea>
+      <button class="btn btn-primary" type="submit">Отправить заявку</button>
+      <p class="form-note">Менеджер свяжется для подтверждения состава заказа и оплаты.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script src="assets/js/grid-fx.js?v=3"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js?v=3"></script>
+<script>
+(function () {
+  var P = window.PRODUCTS, D = window.DG, tree = D.tree;
+  var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
+
+  var state = {
+    cat:  D.qs('cat') || '',
+    sub:  D.qs('sub') === null ? null : D.qs('sub'),
+    q:    (D.qs('q') || '').toLowerCase(),
+    price: 68770,
+    sort: 'pop',
+    shown: 12
+  };
+
+  var grid = document.getElementById('grid');
+  var found = document.getElementById('found');
+  var moreWrap = document.getElementById('more-wrap');
+
+  function filtered() {
+    var list = P.filter(function (p) {
+      if (state.cat && p.cat !== state.cat) return false;
+      if (state.sub !== null && p.sub !== state.sub) return false;
+      if (p.price > state.price) return false;
+      if (state.q) {
+        var hay = (p.name + ' ' + p.desc + ' ' + p.sku + ' ' + p.sub).toLowerCase();
+        if (hay.indexOf(state.q) === -1) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'cheap') list.sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === 'exp')   list.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === 'az')    list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
+    return list;
+  }
+
+  function render() {
+    var list = filtered();
+    found.textContent = list.length
+      ? 'Найдено ' + list.length + ' ' + plural(list.length, ['позиция','позиции','позиций'])
+      : '';
+    if (!list.length) {
+      grid.innerHTML = '';
+      grid.insertAdjacentHTML('beforebegin', '');
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените фильтры</div>';
+      moreWrap.style.display = 'none';
+      return;
+    }
+    grid.innerHTML = list.slice(0, state.shown).map(D.card).join('');
+    D.observe(grid);
+    moreWrap.style.display = list.length > state.shown ? 'flex' : 'none';
+  }
+
+  function plural(n, f) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return f[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return f[1];
+    return f[2];
+  }
+
+  // ---- фильтр по направлениям ----
+  function renderFilters() {
+    document.getElementById('f-cats').innerHTML =
+      '<div class="f-link' + (!state.cat ? ' on' : '') + '" data-cat="">' +
+        '<span>Все направления</span><i>' + P.length + '</i></div>' +
+      ORDER.filter(function (c) { return tree[c]; }).map(function (c) {
+        var n = P.filter(function (p) { return p.cat === c; }).length;
+        return '<div class="f-link' + (state.cat === c ? ' on' : '') + '" data-cat="' + D.esc(c) + '">' +
+          '<span>' + D.esc(c) + '</span><i>' + n + '</i></div>';
+      }).join('');
+
+    var subsHost = document.getElementById('f-subs');
+    var subs = state.cat ? tree[state.cat] : null;
+    if (!subs) {
+      subsHost.innerHTML = '<div class="f-link" style="color:var(--slate-2);cursor:default">Выберите направление</div>';
+      return;
+    }
+    subsHost.innerHTML =
+      '<div class="f-link' + (state.sub === null ? ' on' : '') + '" data-sub="__all"><span>Все группы</span></div>' +
+      Object.keys(subs).sort(function (a, b) { return subs[b] - subs[a]; }).map(function (s) {
+        return '<div class="f-link' + (state.sub === s ? ' on' : '') + '" data-sub="' + D.esc(s) + '">' +
+          '<span>' + D.esc(s || 'Прочее') + '</span><i>' + subs[s] + '</i></div>';
+      }).join('');
+  }
+
+  function syncHead() {
+    var t = (state.sub === null ? '' : (state.sub || 'Прочее')) || state.cat || (state.q ? 'Поиск: ' + state.q : 'Каталог материалов');
+    document.getElementById('page-title').textContent = t;
+    document.getElementById('crumb-cat').textContent = state.cat || 'Каталог';
+    var n = filtered().length;
+    document.getElementById('page-sub').textContent =
+      n + ' ' + plural(n, ['позиция','позиции','позиций']) + '. Подбор состава под задачу — бесплатно.';
+  }
+
+  document.querySelector('.filters').addEventListener('click', function (e) {
+    var el = e.target.closest('.f-link');
+    if (!el) return;
+    if (el.dataset.cat !== undefined) { state.cat = el.dataset.cat; state.sub = null; }
+    if (el.dataset.sub !== undefined) { state.sub = el.dataset.sub === '__all' ? null : el.dataset.sub; }
+    state.shown = 12;
+    renderFilters(); render(); syncHead();
+  });
+
+  var priceEl = document.getElementById('f-price');
+  priceEl.addEventListener('input', function () {
+    state.price = +priceEl.value;
+    document.getElementById('f-price-val').textContent = state.price.toLocaleString('ru-RU') + ' ₽';
+    state.shown = 12;
+    render(); syncHead();
+  });
+
+  document.getElementById('sort').addEventListener('change', function (e) {
+    state.sort = e.target.value; state.shown = 12; render();
+  });
+
+  document.getElementById('more').addEventListener('click', function () {
+    state.shown += 12; render();
+  });
+
+  document.getElementById('f-reset').addEventListener('click', function () {
+    state.cat = ''; state.sub = null; state.q = ''; state.price = 68770; state.shown = 12;
+    priceEl.value = 68770;
+    document.getElementById('f-price-val').textContent = '68 770 ₽';
+    renderFilters(); render(); syncHead();
+  });
+
+  document.getElementById('footer-cats').innerHTML = ORDER.filter(function (c) { return tree[c]; })
+    .map(function (c) { return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>'; }).join('');
+
+  renderFilters(); render(); syncHead();
+})();
+</script>
+</body>
+</html>
