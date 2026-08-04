@@ -54,7 +54,7 @@
 <div class="mega" id="mega"></div>
 
 <!-- ============================ Обложка ============================ -->
-<section class="plates-hero" data-grid>
+<section class="plates-hero">
   <div class="wrap">
     <div class="crumbs-row">
       <button class="back-btn" id="back-btn" type="button">
@@ -67,26 +67,29 @@
 
     <div class="plates-hero-in">
       <div class="reveal">
-        <div class="eyebrow">SPELDNG · Изделия специального назначения</div>
-        <h1>Модельные<br>полимерные плиты</h1>
-        <p class="lead">Серийное производство и изготовление под специальный заказ —
-          в индивидуальных размерах, характеристиках и свойствах. Монолит или пена
-          разной плотности и твёрдости на основе полиуретана, эпоксида,
-          пенополиуретана, пеноэпоксида и пеноинтеграла.</p>
+        <h1 class="wordmark"><span>SPELDNG</span><em>Chem&nbsp;&&nbsp;Tech</em></h1>
+        <p class="tagline">Полимерные изделия специального назначения:
+          модельные плиты серийного производства и под заказ</p>
 
-        <div class="plates-facts">
-          <div><b>17</b><span>марок в линейке</span></div>
-          <div><b>80–1700</b><span>кг/м³ плотность</span></div>
-          <div><b>3</b><span>серии: SB · MB · WB</span></div>
-          <div><b>8</b><span>типоразмеров плит</span></div>
-        </div>
+        <ul class="claims">
+          <li><b>Любые формы и размеры</b> — изготовление под специальный заказ
+            в индивидуальных размерах, технических характеристиках и свойствах</li>
+          <li><b>Три серии по плотности</b> — SB, MB и WB от 80 до 1700 кг/м³:
+            от лёгкого блока под прототипы до модельных досок под оснастку</li>
+          <li><b>Готовность к фрезеровке</b> — блок обрабатывается распиловкой,
+            фрезерованием, сверлением и шлифованием, а также вручную</li>
+          <li><b>Фирменный сервис</b> — техподдержка «вопрос-ответ», технадзор
+            по принципу «технолог в аренду», выездной шефмонтаж</li>
+          <li><b>Опыт в вашем распоряжении</b> — подбор марки под задачу
+            и режим эксплуатации, расчёт раскроя и объёма</li>
+        </ul>
 
         <div class="hero-cta">
           <a class="btn btn-primary" href="#catalog">
-            Смотреть характеристики
+            Смотреть каталог
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-white" href="#order">Заказать расчёт</a>
+          <a class="btn btn-ghost" href="#order">Заказать расчёт</a>
         </div>
       </div>
 
@@ -373,17 +376,32 @@
   }).join('');
 
   // ---------- таблицы характеристик ----------
+  // колонку показываем, только если хотя бы у одной марки есть значение
+  function usedCols(rows) {
+    return COLS.filter(function (c) {
+      return rows.some(function (r) { return r[c.key]; });
+    });
+  }
+
   function table(rows) {
-    var head = '<tr><th>Марка</th>' + COLS.map(function (c) {
-      return '<th title="' + (c.full || c.title) + '">' + c.title +
-        (c.unit ? '<small>' + c.unit + '</small>' : '') + '</th>';
-    }).join('') + '<th>Цена<small>₽/м³</small></th></tr>';
+    var cols = usedCols(rows);
+    var hasColor = rows.some(function (r) { return r.color; });
+
+    var head = '<tr><th>Марка</th>' +
+      (hasColor ? '<th>Цвет</th>' : '') +
+      cols.map(function (c) {
+        return '<th title="' + (c.full || c.title) + '">' + c.title +
+          (c.unit ? '<small>' + c.unit + '</small>' : '') + '</th>';
+      }).join('') + '<th>Цена<small>₽/м³</small></th></tr>';
 
     var body = rows.map(function (r) {
       var series = r.mark.split(' ')[0].toLowerCase();
       return '<tr><td><div class="mark"><i class="' + series + '">' + series.toUpperCase() + '</i>' +
         '<b>SPELDNG ' + D.esc(r.mark) + '</b></div></td>' +
-        COLS.map(function (c) {
+        (hasColor ? '<td>' + (r.color
+            ? '<span class="swatch" style="background:' + D.esc(r.color) + '" title="' + D.esc(r.colorName || '') + '"></span>'
+            : '<span class="empty">—</span>') + '</td>' : '') +
+        cols.map(function (c) {
           var v = r[c.key];
           return v ? '<td>' + D.esc(v) + '</td>' : '<td class="empty">—</td>';
         }).join('') +
