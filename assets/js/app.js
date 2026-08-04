@@ -132,10 +132,17 @@
     var closeTimer;
     var open = function (v) {
       clearTimeout(closeTimer);
-      if (v) { megaHost.classList.add('open'); navItem.classList.add('open'); }
-      else { closeTimer = setTimeout(function () {
-        megaHost.classList.remove('open'); navItem.classList.remove('open');
-      }, 140); }
+      if (v) {
+        megaHost.classList.add('open');
+        navItem.classList.add('open');
+        if (header) header.classList.add('mega-open');
+      } else {
+        closeTimer = setTimeout(function () {
+          megaHost.classList.remove('open');
+          navItem.classList.remove('open');
+          if (header) header.classList.remove('mega-open');
+        }, 140);
+      }
     };
     if (navItem) {
       navItem.addEventListener('mouseenter', function () { open(true); });
