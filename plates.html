@@ -9,7 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=5">
+<link rel="stylesheet" href="assets/css/main.css?v=6">
+<link rel="stylesheet" href="assets/css/plates-orange.css?v=6">
+<script>
+  // палитра выбирается до отрисовки, иначе страница моргнёт синим
+  try {
+    var p = localStorage.getItem('dg_plates_palette') || 'blue';
+    if (p === 'orange') document.documentElement.setAttribute('data-palette', 'orange');
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -352,15 +360,23 @@
   </div>
 </aside>
 
+<div class="palette-switch" id="palette-switch">
+  <b>Палитра</b>
+  <button class="palette-track" id="palette-track" type="button" role="switch" aria-label="Переключить палитру">
+    <span class="palette-knob"></span>
+  </button>
+  <span class="palette-name" id="palette-name">Синяя</span>
+</div>
+
 <div class="toast" id="toast">
   <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
   <span id="toast-text"></span>
 </div>
 
-<script src="assets/js/grid-fx.js?v=5"></script>
-<script src="assets/js/products.js?v=5"></script>
-<script src="assets/js/plates.js?v=5"></script>
-<script src="assets/js/app.js?v=5"></script>
+<script src="assets/js/grid-fx.js?v=6"></script>
+<script src="assets/js/products.js?v=6"></script>
+<script src="assets/js/plates.js?v=6"></script>
+<script src="assets/js/app.js?v=6"></script>
 <script>
 (function () {
   var D = window.DG, COLS = window.PLATE_COLS, P = window.PLATES;
@@ -431,6 +447,28 @@
   var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
   if (el('footer-cats')) el('footer-cats').innerHTML = ORDER.filter(function (c) { return D.tree[c]; })
     .map(function (c) { return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>'; }).join('');
+
+  // ---------- переключатель палитры ----------
+  var track = el('palette-track');
+  if (track) {
+    var name = el('palette-name');
+
+    var sync = function () {
+      var orange = document.documentElement.getAttribute('data-palette') === 'orange';
+      track.setAttribute('aria-checked', orange ? 'true' : 'false');
+      if (name) name.textContent = orange ? 'Рыжая' : 'Синяя';
+    };
+
+    track.addEventListener('click', function () {
+      var orange = document.documentElement.getAttribute('data-palette') === 'orange';
+      if (orange) document.documentElement.removeAttribute('data-palette');
+      else document.documentElement.setAttribute('data-palette', 'orange');
+      try { localStorage.setItem('dg_plates_palette', orange ? 'blue' : 'orange'); } catch (e) {}
+      sync();
+    });
+
+    sync();
+  }
 
   D.observe();
 })();
