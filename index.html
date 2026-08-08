@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-dir="chem">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=7">
+<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/dir.css?v=8">
 </head>
 <body>
 
@@ -24,15 +25,17 @@
       </span>
     </a>
 
+    <nav class="dir-nav" aria-label="Направления технопарка">
+      <a href="index.html" class="on"><i class="chem"></i>Полимеры</a>
+      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
+      <a href="services.html" class=""><i class="services"></i>Услуги</a>
+    </nav>
+
     <nav class="nav">
       <div class="nav-item has-mega">
         <div class="nav-link">Каталог <i class="chev"></i></div>
       </div>
-      <a class="nav-link" href="catalog.html?cat=Полимерные%20решения">Решения</a>
-      <a class="nav-link" href="plates.html">Изделия</a>
-      <a class="nav-link" href="#expert">Экспертиза</a>
       <a class="nav-link" href="#consult">Подбор состава</a>
-      <a class="nav-link" href="#contacts">Контакты</a>
     </nav>
 
     <div class="head-acts">
@@ -60,70 +63,42 @@
 
 <div class="mega" id="mega"></div>
 
-<!-- ============================ Обложка ============================ -->
-<section class="hero" data-grid>
-  <div class="hero-glow g1"></div>
-  <div class="hero-glow g2"></div>
+<section class="dir-hero" data-grid>
+  <div class="wrap">
+    <div class="dir-hero-in">
+      <div class="reveal">
+        <h1 class="dir-mark"><span>DGENERX</span><em>chem</em></h1>
+        <p class="dir-lead">Синтез полимеров специального назначения под задачу заказчика: 15 химических основ, любая компонентность, эластомер и способ применения.</p>
 
-  <div class="wrap hero-in">
-    <div class="hero-text">
-      <div class="hero-badge reveal"><b>С 2014</b> Российский научно-производственный технопарк</div>
-      <h1 class="h-display reveal" data-delay="1">
-        Полимеры для<br><span class="accent">ответственных объектов</span>
-      </h1>
-      <p class="lead reveal" data-delay="2">
-        Разрабатываем и производим материалы специального назначения: герметики, мастики,
-        наливные полы, полимочевины и защитные покрытия. Подбираем состав под конкретные
-        условия эксплуатации и сопровождаем объект до сдачи.
-      </p>
-      <div class="hero-cta reveal" data-delay="3">
-        <a class="btn btn-primary" href="catalog.html">
-          Открыть каталог
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-white" href="#consult">Подобрать состав</a>
+        <ul class="dir-claims">
+          <li><b>15 основ</b> — полиуретаны, эпоксиды, акрилы, силиконы, силикаты, метилметакрилаты, фторполимеры, MS, STP, SPUR и гибрид-уретаны</li>
+          <li><b>Компонентность</b> — однокомпонентные, двух- и трёхкомпонентные системы под технологию нанесения</li>
+          <li><b>Эластомер</b> — монолит мягкий и жёсткий, пена с закрытой и открытой ячейкой, комбинированный интеграл</li>
+          <li><b>Отверждение</b> — химическим компонентом, влажностью и температурой, УФ/ИК-излучением спецламп</li>
+          <li><b>Паспорт на партию</b> — рецептура хранится: повторный заказ через год будет тем же материалом</li>
+        </ul>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="catalog.html">
+            Каталог полимеров
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#consult">Запросить КП</a>
+        </div>
       </div>
 
-      <div class="hero-stats reveal" data-delay="4">
-        <div class="stat"><b><span data-count="304">0</span></b><span>позиций в каталоге</span></div>
-        <div class="stat"><b><span data-count="19">0</span></b><span>товарных групп</span></div>
-        <div class="stat"><b><span data-count="12">0</span>&nbsp;лет</b><span>в отрасли</span></div>
-        <div class="stat"><b>24/7</b><span>техподдержка</span></div>
+      <div class="dir-visual reveal" data-delay="1">
+        <div class="dir-plate"><img class="dir-float " src="assets/img/hero-product.png" alt=""></div>
+        <div class="dir-chip c1"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Собственный синтез</div>
+      <div class="dir-chip c2"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.6 9 9 5.2-.4 9-4 9-9V7z"/></svg>Паспорт качества на партию</div>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="hero-ring r1"></div>
-      <div class="hero-ring r2"></div>
-      <div class="hero-ring r3"></div>
-      <div class="hero-plate">
-        <img class="hero-product" src="assets/img/hero-product.png" alt="Полимерный материал DGENERX">
-      </div>
-      <div class="hero-chip c1" data-side="l">
-        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        Собственная лаборатория
-      </div>
-      <div class="hero-chip c2">
-        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.6 9 9 5.2-.4 9-4 9-9V7z"/></svg>
-        Паспорт качества на партию
-      </div>
-    </div>
-  </div>
-
-  <div class="scroll-hint">
-    <span>Листайте</span>
-    <span class="line"></span>
   </div>
 </section>
 
 <!-- ============================ Бегущая строка ============================ -->
 <div class="ticker">
-  <div class="ticker-row">
-    <span>Герметики</span><span>Наливные полы</span><span>Полимочевины</span><span>Мастики</span>
-    <span>Шпатлёвки</span><span>Колеровочные пасты</span><span>Пропитки</span><span>Гидроизоляция</span>
-    <span>Герметики</span><span>Наливные полы</span><span>Полимочевины</span><span>Мастики</span>
-    <span>Шпатлёвки</span><span>Колеровочные пасты</span><span>Пропитки</span><span>Гидроизоляция</span>
-  </div>
+  <div class="ticker-row" id="ticker-row"></div>
 </div>
 
 <!-- ============================ Направления ============================ -->
@@ -132,14 +107,15 @@
     <div class="section-head reveal">
       <div>
         <div class="eyebrow">Направления</div>
-        <h2 class="h-1" style="margin-top:14px">Четыре продуктовых блока</h2>
-        <p class="lead">От готовых материалов до комплектных решений под конкретную задачу
-          — каждая группа закрыта линейкой составов разной химической основы.</p>
+        <h2 class="h-1" style="margin-top:14px">Двадцать одна основа</h2>
+        <p class="lead">Семь семейств химии — от классических уретанов и эпоксидов
+          до силан-модифицированных и фотополимерных систем. Состав подбирается
+          под условия эксплуатации, а не под то, что есть на складе.</p>
       </div>
       <a class="btn btn-ghost" href="catalog.html">Весь каталог</a>
     </div>
 
-    <div class="dir-grid" id="dir-grid"></div>
+    <div class="base-wall" id="dir-grid"></div>
   </div>
 </section>
 
@@ -149,7 +125,7 @@
     <div class="section-head reveal">
       <div>
         <div class="eyebrow">Каталог</div>
-        <h2 class="h-1" style="margin-top:14px">Чаще всего заказывают</h2>
+        <h2 class="h-1" style="margin-top:14px">Что выпускается на основах</h2>
       </div>
     </div>
 
@@ -256,6 +232,8 @@
 </section>
 
 <!-- ============================ Подвал ============================ -->
+
+
 <footer class="footer" id="contacts">
   <div class="wrap">
     <div class="footer-top">
@@ -312,7 +290,7 @@
     <div id="cart-summary">
       <div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div>
     </div>
-    <button class="btn btn-primary" id="to-form">Оформить заявку</button>
+    <button class="btn btn-primary" id="to-form">Запросить КП</button>
     <form class="order-form" id="order-form">
       <input type="text" id="f-name" placeholder="Ваше имя" required>
       <input type="tel" id="f-phone" placeholder="Телефон" required>
@@ -329,99 +307,97 @@
   <span id="toast-text"></span>
 </div>
 
-<script src="assets/js/grid-fx.js?v=7"></script>
-<script src="assets/js/products.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/grid-fx.js?v=8"></script>
+<script src="assets/js/polymers.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/select.js?v=8"></script>
+<script src="assets/js/strip.js?v=8"></script>
 <script>
 (function () {
-  var P = window.PRODUCTS, D = window.DG, tree = D.tree;
+  var D = window.DG, K = window.POLY;
+  var el = function (id) { return document.getElementById(id); };
+  var ICON = '<path d="M9 2h6M10 2v5.5L4.8 18A2.8 2.8 0 0 0 7.3 22h9.4a2.8 2.8 0 0 0 2.5-4L14 7.5V2"/><path d="M7 15h10"/>';
 
-  var ICONS = {
-    'Полимерные материалы': '<path d="M9 2h6M10 2v5.5L4.8 18A2.8 2.8 0 0 0 7.3 22h9.4a2.8 2.8 0 0 0 2.5-4L14 7.5V2"/><path d="M7 15h10"/>',
-    'Полимерные решения':   '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
-    'Полимерные наборы':    '<path d="M3 7h18v13H3z"/><path d="M3 11h18M9 7V4h6v3M9 11v9M15 11v9"/>',
-    'Расходники и добавки': '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>'
-  };
+  // основы, сгруппированные по семействам химии
+  var FAMILIES = [
+    { title: 'Уретановые',   list: ['Полиуретаны','Поликарбамиды','Гибрид полимеры'] },
+    { title: 'Эпоксидные',   list: ['Эпоксиды','Полиэфиры'] },
+    { title: 'Плёнкообразующие', list: ['Алкиды','Акрилы','Термопласты'] },
+    { title: 'Кремнийорганика',  list: ['Силиконы','Силикаты','Силан-силаксаны'] },
+    { title: 'Фторированные',    list: ['Фторполимеры','Фторсиликоны'] },
+    { title: 'Силан-модифицированные', list: ['MS полимеры','STP полимеры','SPUR полимеры'] },
+    { title: 'Реакционные акрилаты',   list: ['Метилметакрилаты','Цианакрилаты','Демитракрилаты'] },
+    { title: 'Фотополимерные',   list: ['Уретандиметакрилаты','Полиэфирдиметакрилаты'] }
+  ];
 
-  var DESCR = {
-    'Полимерные материалы': 'Базовая линейка: герметики, мастики, полы, полимочевины, шпатлёвки под любые основания.',
-    'Полимерные решения':   'Готовые системы под отраслевую задачу — от архитектурного бетона до чистых помещений.',
-    'Полимерные наборы':    'Комплекты с рассчитанными пропорциями: наливные полы и гидроизоляция под ключ.',
-    'Расходники и добавки': 'Модификаторы, колеровочные пасты, СИЗ и инструмент для корректного нанесения.'
-  };
+  if (el('dir-grid')) {
+    var byName = {};
+    K.items.forEach(function (it) { byName[it.name] = it; });
 
-  var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
-
-  // ----- карточки направлений -----
-  document.getElementById('dir-grid').innerHTML = ORDER.filter(function (c) { return tree[c]; })
-    .map(function (c, i) {
-      var n = P.filter(function (p) { return p.cat === c; }).length;
-      return '<a class="dir-card reveal" data-delay="' + i + '" href="catalog.html?cat=' + encodeURIComponent(c) + '">' +
-        '<span class="dir-ico"><svg viewBox="0 0 24 24">' + ICONS[c] + '</svg></span>' +
-        '<div class="dir-count">' + n + ' позиций · ' + Object.keys(tree[c]).length + ' групп</div>' +
-        '<h3>' + D.esc(c) + '</h3>' +
-        '<p>' + DESCR[c] + '</p>' +
-        '<span class="dir-go">Перейти →</span></a>';
+    el('dir-grid').innerHTML = FAMILIES.map(function (f, i) {
+      var items = f.list.map(function (n) { return byName[n]; }).filter(Boolean);
+      var lead = items[0];
+      return '<article class="fam reveal" data-delay="' + (i % 4) + '">' +
+        '<div class="fam-head">' +
+          '<h3>' + D.esc(f.title) + '</h3>' +
+          '<span>' + items.length + ' ' +
+            (items.length === 1 ? 'основа' : items.length < 5 ? 'основы' : 'основ') + '</span>' +
+        '</div>' +
+        (lead ? '<p class="fam-lead">' + D.esc(lead.desc) + '</p>' : '') +
+        '<div class="fam-list">' + items.map(function (it) {
+          return '<a href="product.html?slug=' + encodeURIComponent(it.slug) + '">' +
+            '<b>' + D.esc(it.name) + '</b>' +
+            '<i>' + it.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') + '</i></a>';
+        }).join('') + '</div></article>';
     }).join('');
+    D.observe(el('dir-grid'));
+  }
 
-  D.observe(document.getElementById('dir-grid'));
+  // назначения: табы, внутри — основы, на которых это выпускается
+  var tabsHost = el('tabs'), hits = el('hits');
 
-  // ----- табы и хиты -----
-  var tabsHost = document.getElementById('tabs');
-  var hits = document.getElementById('hits');
+  var card = function (it) {
+    return '<article class="card card-lite reveal">' +
+      '<a class="card-media" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' +
+        '<img src="' + D.esc(it.img) + '" alt="" loading="lazy"></a>' +
+      '<div class="card-body"><div class="card-sub">' +
+        it.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') + '</div>' +
+      '<a class="card-name" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' + D.esc(it.name) + '</a>' +
+      '<div class="card-foot"><span class="card-sku">' + it.purposes.length + ' назнач.</span>' +
+      '<button class="card-add" data-spec="' + D.esc(it.slug) + '" aria-label="В корзину">' +
+      '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
+      '</div></div></article>';
+  };
 
-  var render = function (cat) {
-    var out = [];
-    if (cat === 'all') {
-      // round-robin по направлениям, максимум 2 позиции из одной группы
-      var buckets = ORDER.map(function (c) { return P.filter(function (p) { return p.cat === c; }); });
-      var used = {}, i = 0;
-      while (out.length < 8 && i < 60) {
-        buckets.forEach(function (b) {
-          if (out.length >= 8) return;
-          var p = b[i];
-          if (!p) return;
-          var k = p.cat + '|' + (p.sub || '');
-          if ((used[k] || 0) >= 2) return;
-          used[k] = (used[k] || 0) + 1;
-          out.push(p);
-        });
-        i++;
-      }
-    } else {
-      var list = P.filter(function (p) { return p.cat === cat; });
-      var u2 = {};
-      list.forEach(function (p) {
-        var k = p.sub || '—';
-        if ((u2[k] || 0) < 2 && out.length < 8) { u2[k] = (u2[k] || 0) + 1; out.push(p); }
-      });
-      if (out.length < 8) out = list.slice(0, 8);
-    }
-    hits.innerHTML = out.map(D.card).join('');
+  var render = function (purpose) {
+    var list = K.items.filter(function (it) { return it.purposes.indexOf(purpose) > -1; });
+    hits.innerHTML = list.slice(0, 9).map(card).join('') +
+      '<a class="card card-lite card-more reveal" href="catalog.html?purpose=' + encodeURIComponent(purpose) + '">' +
+        '<b>' + D.esc(purpose) + '</b>' +
+        '<span>' + list.length + ' ' +
+          (list.length === 1 ? 'основа' : list.length < 5 ? 'основы' : 'основ') + ' в каталоге</span>' +
+        '<i>Смотреть все →</i></a>';
     D.observe(hits);
   };
 
-  tabsHost.innerHTML = ['all'].concat(ORDER.filter(function (c) { return tree[c]; }))
-    .map(function (c, i) {
-      return '<button class="tab' + (i === 0 ? ' on' : '') + '" data-cat="' + D.esc(c) + '">' +
-        (c === 'all' ? 'Все' : D.esc(c)) + '</button>';
+  if (tabsHost) {
+    tabsHost.innerHTML = K.purposes.map(function (p, i) {
+      return '<button class="tab' + (i === 0 ? ' on' : '') + '" data-purpose="' + D.esc(p) + '">' + D.esc(p) + '</button>';
     }).join('');
+    tabsHost.addEventListener('click', function (e) {
+      var t = e.target.closest('.tab');
+      if (!t) return;
+      tabsHost.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      render(t.dataset.purpose);
+    });
+    render(K.purposes[0]);
+  }
 
-  tabsHost.addEventListener('click', function (e) {
-    var t = e.target.closest('.tab');
-    if (!t) return;
-    tabsHost.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
-    t.classList.add('on');
-    render(t.dataset.cat);
-  });
-
-  render('all');
-
-  // ----- категории в подвале -----
-  document.getElementById('footer-cats').innerHTML = ORDER.filter(function (c) { return tree[c]; })
-    .map(function (c) {
-      return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>';
-    }).join('');
+  var fc = el('footer-cats');
+  if (fc) fc.innerHTML = K.bases.slice(0, 6).map(function (b) {
+    return '<a href="catalog.html?base=' + encodeURIComponent(b) + '">' + D.esc(b) + '</a>';
+  }).join('');
 })();
 </script>
 </body>

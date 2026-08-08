@@ -1,60 +1,54 @@
 /* ==========================================================================
-   Рыжая палитра — только для страницы «Модельные плиты».
-   Включается атрибутом data-palette="orange" на <html> (переключатель на странице).
-   Значение запоминается в localStorage под ключом dg_plates_palette.
+   Точечные правила рыжего раздела «Изделия».
+   Сами переменные палитры живут в dir.css (:root[data-dir="tech"]),
+   здесь только места, где цвет был зашит в правило напрямую.
    ========================================================================== */
 
-:root[data-palette="orange"] {
-  --orange:       #e2760b;
-  --orange-deep:  #a8480a;
-  --orange-light: #ff9c3d;
 
-  /* подмена фирменных переменных: их использует большая часть компонентов */
-  --blue:       #e2760b;
-  --blue-deep:  #a8480a;
-  --blue-light: #ff9c3d;
-  --blue-glow:  rgba(226,118,11,0.28);
+:root[data-dir="tech"] {
+  --orange:      #e2760b;
+  --orange-deep: #a8480a;
 }
 
 /* ---------------------------------------------- обложка и типографика */
-:root[data-palette="orange"] .wordmark span { color: var(--orange); }
-:root[data-palette="orange"] .claims li::before { color: var(--orange); }
+:root[data-dir="tech"] .wordmark span { color: var(--orange); }
+:root[data-dir="tech"] .claims li::before { color: var(--orange); }
 
-:root[data-palette="orange"] .plates-hero::before {
+:root[data-dir="tech"] .plates-hero::before {
   background-image:
     linear-gradient(rgba(168,72,10,0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(168,72,10,0.05) 1px, transparent 1px);
 }
 
 /* ---------------------------------------------- серии и таблицы */
-:root[data-palette="orange"] .mark i.sb { background: #b08968; }
-:root[data-palette="orange"] .mark i.mb { background: var(--orange); }
-:root[data-palette="orange"] .mark i.wb { background: var(--orange-deep); }
+:root[data-dir="tech"] .mark i.sb { background: #b08968; }
+:root[data-dir="tech"] .mark i.mb { background: var(--orange); }
+:root[data-dir="tech"] .mark i.wb { background: var(--orange-deep); }
 
-:root[data-palette="orange"] table.spec tbody tr:hover td { background: #fdf3e8; }
+:root[data-dir="tech"] table.spec tbody tr:hover td { background: #fdf3e8; }
 
-:root[data-palette="orange"] .formula {
+:root[data-dir="tech"] .formula {
   border-left-color: var(--orange);
   background: #fdf3e8;
 }
 
 /* ---------------------------------------------- поля ввода */
-:root[data-palette="orange"] .head-search input:focus,
-:root[data-palette="orange"] .order-form input:focus,
-:root[data-palette="orange"] .order-form textarea:focus {
+:root[data-dir="tech"] .head-search input:focus,
+:root[data-dir="tech"] .order-form input:focus,
+:root[data-dir="tech"] .order-form textarea:focus {
   border-color: var(--orange);
   box-shadow: 0 0 0 4px rgba(226,118,11,0.12);
 }
 
 /* ---------------------------------------------- блок заявки */
-:root[data-palette="orange"] .cta {
+:root[data-dir="tech"] .cta {
   background: linear-gradient(140deg, #5a2a05, var(--orange-deep) 50%, var(--orange));
 }
 
 /* ---------------------------------------------- прочее */
-:root[data-palette="orange"] ::selection { background: var(--orange); color: #fff; }
-:root[data-palette="orange"] .card-tag { background: rgba(60,32,8,0.82); }
-:root[data-palette="orange"] .pack:hover { border-color: var(--orange); }
+:root[data-dir="tech"] ::selection { background: var(--orange); color: #fff; }
+:root[data-dir="tech"] .card-tag { background: rgba(60,32,8,0.82); }
+:root[data-dir="tech"] .pack:hover { border-color: var(--orange); }
 
 /* ==========================================================================
    Тонировка фотографий: холодная в синей палитре, тёплая в рыжей
@@ -81,15 +75,15 @@
   transition: transform 0.8s var(--ease-out), filter 0.6s ease;
 }
 
-:root[data-palette="orange"] .plates-mosaic figure::after {
+:root[data-dir="tech"] .plates-mosaic figure::after {
   background: linear-gradient(150deg, rgba(226,118,11,0.34), rgba(168,72,10,0.18) 60%, transparent);
 }
 
-:root[data-palette="orange"] .plates-mosaic figure {
+:root[data-dir="tech"] .plates-mosaic figure {
   box-shadow: 0 16px 36px rgba(168,72,10,0.20);
 }
 
-:root[data-palette="orange"] .plates-mosaic img {
+:root[data-dir="tech"] .plates-mosaic img {
   filter: contrast(1.05) saturate(1.05) sepia(0.12) hue-rotate(-8deg);
 }
 

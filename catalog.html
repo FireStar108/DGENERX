@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-dir="chem">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=7">
+<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/dir.css?v=8">
 </head>
 <body>
 
@@ -20,13 +21,15 @@
       <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
     </a>
 
+    <nav class="dir-nav" aria-label="Направления технопарка">
+      <a href="index.html" class="on"><i class="chem"></i>Полимеры</a>
+      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
+      <a href="services.html" class=""><i class="services"></i>Услуги</a>
+    </nav>
+
     <nav class="nav">
       <div class="nav-item has-mega"><div class="nav-link">Каталог <i class="chev"></i></div></div>
-      <a class="nav-link" href="catalog.html?cat=Полимерные%20решения">Решения</a>
-      <a class="nav-link" href="plates.html">Изделия</a>
-      <a class="nav-link" href="index.html#expert">Экспертиза</a>
       <a class="nav-link" href="index.html#consult">Подбор состава</a>
-      <a class="nav-link" href="index.html#contacts">Контакты</a>
     </nav>
 
     <div class="head-acts">
@@ -62,41 +65,49 @@
         <a href="index.html">Главная</a><span>/</span><span id="crumb-cat">Каталог</span>
       </div>
     </div>
-    <h1 class="h-1" id="page-title">Каталог материалов</h1>
+    <h1 class="h-1" id="page-title">Каталог полимеров</h1>
     <p class="lead" id="page-sub">304 позиции в 19 товарных группах. Подбор состава под задачу — бесплатно.</p>
   </div>
 </section>
 
-<div class="wrap catalog">
-  <aside class="filters">
-    <h4>Направление</h4>
-    <div id="f-cats"></div>
-    <h4>Группа</h4>
-    <div id="f-subs"></div>
-    <h4>Цена до</h4>
-    <div class="f-range">
-      <input type="range" id="f-price" min="990" max="68770" step="10" value="68770">
-      <div class="f-range-val"><span>990 ₽</span><b id="f-price-val">68 770 ₽</b></div>
-    </div>
-    <button class="btn btn-ghost btn-sm" id="f-reset" style="width:100%;margin-top:22px">Сбросить фильтры</button>
-  </aside>
+<div class="wrap catalog-lite">
+  <form class="fbar" id="fbar">
+    <label class="fsel">
+      <span>Что выпускается</span>
+      <select id="s-purpose"></select>
+    </label>
+    <label class="fsel">
+      <span>Эластомер</span>
+      <select id="s-elast"></select>
+    </label>
+    <label class="fsel">
+      <span>Отверждение</span>
+      <select id="s-cure"></select>
+    </label>
+    <label class="fsel">
+      <span>Применение</span>
+      <select id="s-apply"></select>
+    </label>
 
-  <main>
-    <div class="cat-top">
-      <div class="cat-found" id="found"></div>
-      <select class="sort" id="sort">
-        <option value="pop">Сначала популярные</option>
-        <option value="cheap">Сначала дешёвые</option>
-        <option value="exp">Сначала дорогие</option>
-        <option value="az">По названию</option>
-      </select>
-    </div>
+    <label class="frange">
+      <span>Компонентность <b id="comp-val">1К – 3К</b></span>
+      <input type="range" id="s-comp" min="0" max="3" step="1" value="0">
+    </label>
 
-    <div class="prod-grid" id="grid"></div>
-    <div class="load-more" id="more-wrap">
-      <button class="btn btn-ghost" id="more">Показать ещё</button>
-    </div>
-  </main>
+    <button class="btn btn-ghost btn-sm" id="f-reset" type="button">Сбросить</button>
+  </form>
+
+  <div class="cat-top">
+    <div class="cat-found" id="found"></div>
+    <select class="sort" id="sort">
+      <option value="az">По алфавиту</option>
+    </select>
+  </div>
+
+  <div class="prod-grid grid-lite" id="grid"></div>
+  <div class="load-more" id="more-wrap">
+    <button class="btn btn-ghost" id="more">Показать ещё</button>
+  </div>
 </div>
 
 <footer class="footer" id="contacts">
@@ -138,7 +149,7 @@
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot">
     <div id="cart-summary"><div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div></div>
-    <button class="btn btn-primary" id="to-form">Оформить заявку</button>
+    <button class="btn btn-primary" id="to-form">Запросить КП</button>
     <form class="order-form" id="order-form">
       <input type="text" id="f-name" placeholder="Ваше имя" required>
       <input type="tel" id="f-phone" placeholder="Телефон" required>
@@ -154,59 +165,40 @@
   <span id="toast-text"></span>
 </div>
 
-<script src="assets/js/grid-fx.js?v=7"></script>
-<script src="assets/js/products.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/grid-fx.js?v=8"></script>
+<script src="assets/js/polymers.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/select.js?v=8"></script>
+<script src="assets/js/strip.js?v=8"></script>
 <script>
 (function () {
-  var P = window.PRODUCTS, D = window.DG, tree = D.tree;
-  var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
+  var D = window.DG, K = window.POLY;
+  var el = function (id) { return document.getElementById(id); };
 
-  var state = {
-    cat:  D.qs('cat') || '',
-    sub:  D.qs('sub') === null ? null : D.qs('sub'),
-    q:    (D.qs('q') || '').toLowerCase(),
-    price: 68770,
-    sort: 'pop',
-    shown: 12
-  };
+  var SELECTS = [
+    { id: 's-purpose', key: 'purpose', list: K.purposes, all: 'Любое', field: 'purposes' },
+    { id: 's-elast',   key: 'elast',   list: K.elast,    all: 'Любой', field: 'elast' },
+    { id: 's-cure',    key: 'cure',    list: K.cure,     all: 'Любое', field: 'cure' },
+    { id: 's-apply',   key: 'apply',   list: K.apply,    all: 'Любое', field: 'apply' }
+  ];
 
-  var grid = document.getElementById('grid');
-  var found = document.getElementById('found');
-  var moreWrap = document.getElementById('more-wrap');
+  var state = { purpose: D.qs('purpose') || '', elast: '', cure: '', apply: '', comp: 0,
+                base: D.qs('base') || '', sort: 'az' };
 
-  function filtered() {
-    var list = P.filter(function (p) {
-      if (state.cat && p.cat !== state.cat) return false;
-      if (state.sub !== null && p.sub !== state.sub) return false;
-      if (p.price > state.price) return false;
-      if (state.q) {
-        var hay = (p.name + ' ' + p.desc + ' ' + p.sku + ' ' + p.sub).toLowerCase();
-        if (hay.indexOf(state.q) === -1) return false;
-      }
-      return true;
-    });
-    if (state.sort === 'cheap') list.sort(function (a, b) { return a.price - b.price; });
-    if (state.sort === 'exp')   list.sort(function (a, b) { return b.price - a.price; });
-    if (state.sort === 'az')    list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
-    return list;
+  function match(it) {
+    if (state.base && it.base !== state.base) return false;
+    for (var i = 0; i < SELECTS.length; i++) {
+      var g = SELECTS[i];
+      if (state[g.key] && it[g.field].indexOf(state[g.key]) === -1) return false;
+    }
+    if (state.comp && it.comp.indexOf(K.comp[state.comp - 1]) === -1) return false;
+    return true;
   }
 
-  function render() {
-    var list = filtered();
-    found.textContent = list.length
-      ? 'Найдено ' + list.length + ' ' + plural(list.length, ['позиция','позиции','позиций'])
-      : '';
-    if (!list.length) {
-      grid.innerHTML = '';
-      grid.insertAdjacentHTML('beforebegin', '');
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените фильтры</div>';
-      moreWrap.style.display = 'none';
-      return;
-    }
-    grid.innerHTML = list.slice(0, state.shown).map(D.card).join('');
-    D.observe(grid);
-    moreWrap.style.display = list.length > state.shown ? 'flex' : 'none';
+  function filtered() {
+    var list = K.items.filter(match);
+    if (state.sort === 'az') list = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
+    return list;
   }
 
   function plural(n, f) {
@@ -216,76 +208,69 @@
     return f[2];
   }
 
-  // ---- фильтр по направлениям ----
-  function renderFilters() {
-    document.getElementById('f-cats').innerHTML =
-      '<div class="f-link' + (!state.cat ? ' on' : '') + '" data-cat="">' +
-        '<span>Все направления</span><i>' + P.length + '</i></div>' +
-      ORDER.filter(function (c) { return tree[c]; }).map(function (c) {
-        var n = P.filter(function (p) { return p.cat === c; }).length;
-        return '<div class="f-link' + (state.cat === c ? ' on' : '') + '" data-cat="' + D.esc(c) + '">' +
-          '<span>' + D.esc(c) + '</span><i>' + n + '</i></div>';
-      }).join('');
-
-    var subsHost = document.getElementById('f-subs');
-    var subs = state.cat ? tree[state.cat] : null;
-    if (!subs) {
-      subsHost.innerHTML = '<div class="f-link" style="color:var(--slate-2);cursor:default">Выберите направление</div>';
-      return;
-    }
-    subsHost.innerHTML =
-      '<div class="f-link' + (state.sub === null ? ' on' : '') + '" data-sub="__all"><span>Все группы</span></div>' +
-      Object.keys(subs).sort(function (a, b) { return subs[b] - subs[a]; }).map(function (s) {
-        return '<div class="f-link' + (state.sub === s ? ' on' : '') + '" data-sub="' + D.esc(s) + '">' +
-          '<span>' + D.esc(s || 'Прочее') + '</span><i>' + subs[s] + '</i></div>';
-      }).join('');
+  function card(it) {
+    return '<article class="card card-lite reveal">' +
+      '<a class="card-media" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' +
+        '<img src="' + D.esc(it.img) + '" alt="" loading="lazy"></a>' +
+      '<div class="card-body">' +
+        '<div class="card-sub">' + it.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') + '</div>' +
+        '<a class="card-name" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' + D.esc(it.name) + '</a>' +
+        '<div class="card-foot">' +
+          '<span class="card-sku">' + it.purposes.length + ' ' +
+            plural(it.purposes.length, ['назначение','назначения','назначений']) + '</span>' +
+          '<button class="card-add" data-spec="' + D.esc(it.slug) + '" aria-label="В корзину">' +
+            '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
+        '</div></div></article>';
   }
 
-  function syncHead() {
-    var t = (state.sub === null ? '' : (state.sub || 'Прочее')) || state.cat || (state.q ? 'Поиск: ' + state.q : 'Каталог материалов');
-    document.getElementById('page-title').textContent = t;
-    document.getElementById('crumb-cat').textContent = state.cat || 'Каталог';
-    var n = filtered().length;
-    document.getElementById('page-sub').textContent =
-      n + ' ' + plural(n, ['позиция','позиции','позиций']) + '. Подбор состава под задачу — бесплатно.';
+  function render() {
+    var list = filtered();
+    el('found').textContent = 'Найдено ' + list.length + ' ' + plural(list.length, ['основа','основы','основ']);
+    var grid = el('grid');
+    grid.innerHTML = list.length
+      ? list.map(card).join('')
+      : '<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените фильтры</div>';
+    D.observe(grid);
+    el('more-wrap').style.display = 'none';
+    el('page-title').textContent = state.base || (state.purpose ? 'Основы для: ' + state.purpose : 'Основы DGENERX®');
+    el('crumb-cat').textContent = state.base || state.purpose || 'Каталог';
+    el('page-sub').textContent = K.items.length +
+      ' химических основ. Состав, компонентность и способ нанесения подбираются под задачу; расчёт — по запросу.';
   }
 
-  document.querySelector('.filters').addEventListener('click', function (e) {
-    var el = e.target.closest('.f-link');
-    if (!el) return;
-    if (el.dataset.cat !== undefined) { state.cat = el.dataset.cat; state.sub = null; }
-    if (el.dataset.sub !== undefined) { state.sub = el.dataset.sub === '__all' ? null : el.dataset.sub; }
-    state.shown = 12;
-    renderFilters(); render(); syncHead();
+  SELECTS.forEach(function (g) {
+    var sel = el(g.id);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">' + g.all + '</option>' +
+      g.list.map(function (v) {
+        return '<option value="' + D.esc(v) + '"' + (state[g.key] === v ? ' selected' : '') + '>' +
+          D.esc(v.split(' | ').pop()) + '</option>';
+      }).join('');
+    sel.addEventListener('change', function () { state[g.key] = sel.value; render(); });
   });
 
-  var priceEl = document.getElementById('f-price');
-  priceEl.addEventListener('input', function () {
-    state.price = +priceEl.value;
-    document.getElementById('f-price-val').textContent = state.price.toLocaleString('ru-RU') + ' ₽';
-    state.shown = 12;
-    render(); syncHead();
+  var comp = el('s-comp'), compVal = el('comp-val');
+  comp.addEventListener('input', function () {
+    state.comp = +comp.value;
+    compVal.textContent = state.comp ? K.comp[state.comp - 1].split(' | ')[0] : '1К – 3К';
+    render();
   });
 
-  document.getElementById('sort').addEventListener('change', function (e) {
-    state.sort = e.target.value; state.shown = 12; render();
+  el('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+
+  el('f-reset').addEventListener('click', function () {
+    SELECTS.forEach(function (g) { state[g.key] = ''; if (el(g.id)) el(g.id).value = ''; });
+    state.comp = 0; comp.value = 0; compVal.textContent = '1К – 3К';
+    state.base = '';
+    render();
   });
 
-  document.getElementById('more').addEventListener('click', function () {
-    state.shown += 12; render();
-  });
+  var fc = el('footer-cats');
+  if (fc) fc.innerHTML = K.bases.slice(0, 6).map(function (b) {
+    return '<a href="catalog.html?base=' + encodeURIComponent(b) + '">' + D.esc(b) + '</a>';
+  }).join('');
 
-  document.getElementById('f-reset').addEventListener('click', function () {
-    state.cat = ''; state.sub = null; state.q = ''; state.price = 68770; state.shown = 12;
-    priceEl.value = 68770;
-    document.getElementById('f-price-val').textContent = '68 770 ₽';
-    renderFilters(); render(); syncHead();
-  });
-
-  document.getElementById('footer-cats').innerHTML = ORDER.filter(function (c) { return tree[c]; })
-    .map(function (c) { return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>'; }).join('');
-
-  renderFilters(); render(); syncHead();
+  render();
 })();
 </script>
 </body>

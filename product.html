@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-dir="chem">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=7">
+<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/dir.css?v=8">
 </head>
 <body>
 
@@ -19,13 +20,15 @@
       <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
     </a>
 
+    <nav class="dir-nav" aria-label="Направления технопарка">
+      <a href="index.html" class="on"><i class="chem"></i>Полимеры</a>
+      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
+      <a href="services.html" class=""><i class="services"></i>Услуги</a>
+    </nav>
+
     <nav class="nav">
       <div class="nav-item has-mega"><div class="nav-link">Каталог <i class="chev"></i></div></div>
-      <a class="nav-link" href="catalog.html?cat=Полимерные%20решения">Решения</a>
-      <a class="nav-link" href="plates.html">Изделия</a>
-      <a class="nav-link" href="index.html#expert">Экспертиза</a>
       <a class="nav-link" href="index.html#consult">Подбор состава</a>
-      <a class="nav-link" href="index.html#contacts">Контакты</a>
     </nav>
 
     <div class="head-acts">
@@ -67,8 +70,8 @@
 <section class="section soft" style="padding-top:0;padding-bottom:90px">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:32px">
-      <div><div class="eyebrow">Из этой же группы</div>
-      <h2 class="h-2" style="margin-top:12px">Похожие материалы</h2></div>
+      <div><div class="eyebrow">Тот же тип отверждения</div>
+      <h2 class="h-2" style="margin-top:12px">Смежные основы</h2></div>
       <a class="btn btn-ghost btn-sm" id="all-link" href="catalog.html">Вся группа</a>
     </div>
     <div class="prod-grid" id="similar"></div>
@@ -114,7 +117,7 @@
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot">
     <div id="cart-summary"><div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div></div>
-    <button class="btn btn-primary" id="to-form">Оформить заявку</button>
+    <button class="btn btn-primary" id="to-form">Запросить КП</button>
     <form class="order-form" id="order-form">
       <input type="text" id="f-name" placeholder="Ваше имя" required>
       <input type="tel" id="f-phone" placeholder="Телефон" required>
@@ -130,126 +133,173 @@
   <span id="toast-text"></span>
 </div>
 
-<script src="assets/js/grid-fx.js?v=7"></script>
-<script src="assets/js/products.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/grid-fx.js?v=8"></script>
+<script src="assets/js/polymers.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/select.js?v=8"></script>
+<script src="assets/js/strip.js?v=8"></script>
 <script>
 (function () {
-  var P = window.PRODUCTS, D = window.DG, tree = D.tree;
-  var ORDER = ['Полимерные материалы','Полимерные решения','Полимерные наборы','Расходники и добавки'];
+  var D = window.DG, K = window.POLY;
+  var el = function (id) { return document.getElementById(id); };
 
   var slug = D.qs('slug');
-  var p = P.filter(function (x) { return x.slug === slug; })[0] || P[0];
+  var p = K.items.filter(function (x) { return x.slug === slug; })[0] || K.items[0];
 
-  document.title = p.name + ' — DGENERX Chem Tech';
+  document.title = p.name + ' — основа DGENERX®';
 
-  document.getElementById('crumbs').innerHTML =
+  el('crumbs').innerHTML =
     '<a href="index.html">Главная</a><span>/</span>' +
-    '<a href="catalog.html?cat=' + encodeURIComponent(p.cat) + '">' + D.esc(p.cat) + '</a>' +
-    (p.sub ? '<span>/</span><a href="catalog.html?cat=' + encodeURIComponent(p.cat) +
-      '&sub=' + encodeURIComponent(p.sub) + '">' + D.esc(p.sub) + '</a>' : '');
+    '<a href="catalog.html">Основы DGENERX®</a><span>/</span><span>' + D.esc(p.name) + '</span>';
 
-  var thumbs = p.imgs.map(function (src, i) {
-    return '<button class="thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
-      '<img src="' + D.esc(src) + '" alt=""></button>';
-  }).join('');
+  // выпадающий список; если значение одно — показываем его строкой, без выбора
+  var sel = function (key, title, list) {
+    if (list.length < 2) {
+      return '<label class="fsel"><span>' + title + '</span>' +
+        '<div class="fstatic" data-group="' + key + '" data-value="' + D.esc(list[0] || '') + '">' +
+        D.esc((list[0] || '—').split(' | ').pop()) + '</div></label>';
+    }
+    return '<label class="fsel"><span>' + title + '</span>' +
+      '<select data-group="' + key + '">' + list.map(function (v) {
+        return '<option value="' + D.esc(v) + '">' + D.esc(v.split(' | ').pop()) + '</option>';
+      }).join('') + '</select></label>';
+  };
 
-  document.getElementById('product').innerHTML =
+  // компонентность — ползунком: значений максимум три и они упорядочены
+  var compRange = function (list) {
+    if (list.length < 2) {
+      return '<label class="fsel"><span>Компонентность</span>' +
+        '<div class="fstatic" data-group="comp" data-value="' + D.esc(list[0] || '') + '">' +
+        D.esc((list[0] || '—').split(' | ')[0]) + '</div></label>';
+    }
+    return '<label class="frange"><span>Компонентность <b id="comp-lbl">' +
+      D.esc(list[0].split(' | ')[0]) + '</b></span>' +
+      '<input type="range" id="comp-range" min="0" max="' + (list.length - 1) + '" step="1" value="0"></label>';
+  };
+
+  el('product').innerHTML =
     '<div class="gallery reveal">' +
-      '<div class="gallery-main"><img id="gal-main" src="' + D.esc(p.imgs[0]) + '" alt="' + D.esc(p.name) + '"></div>' +
-      (p.imgs.length > 1 ? '<div class="gallery-thumbs">' + thumbs + '</div>' : '') +
+      '<div class="gallery-main"><img id="gal-main" src="' + D.esc(p.img) + '" alt="' + D.esc(p.name) + '"></div>' +
     '</div>' +
 
     '<div class="p-info reveal" data-delay="1">' +
-      '<div class="p-cat">' + D.esc(p.sub || p.cat) + '</div>' +
+      '<div class="p-cat">Основа DGENERX®</div>' +
       '<h1>' + D.esc(p.name) + '</h1>' +
+      '<p class="lead" style="margin:0 0 20px">' + D.esc(p.desc) + '</p>' +
+
       '<div class="p-meta">' +
-        '<span>Артикул: <b>' + D.esc(p.sku || '—') + '</b></span>' +
-        '<span>Бренд: <b>DGENERX</b></span>' +
-        (p.stock ? '<span class="p-stock">В наличии</span>' : '<span>Под заказ</span>') +
+        '<span>Компонентность: <b>' + p.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') + '</b></span>' +
+        '<span class="p-stock">Синтез под заказ</span>' +
       '</div>' +
 
-      '<div class="p-price"><b>' + D.money(p.price) + '</b><span>с НДС, за единицу фасовки</span></div>' +
+      '<div class="p-price"><b class="req">Цена по запросу</b><span>расчёт под объём, фасовку и условия поставки</span></div>' +
 
       '<div class="p-buy">' +
-        '<div class="p-qty"><button id="q-minus">−</button><span id="q-val">1</span><button id="q-plus">+</button></div>' +
         '<button class="btn btn-primary" id="buy">Добавить в корзину' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
         '</button>' +
         '<a class="btn btn-ghost" href="index.html#consult">Спросить технолога</a>' +
       '</div>' +
 
-      '<div class="p-usp">' +
-        '<div><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3.5l1.5 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Бесплатная доставка в пункты выдачи</div>' +
-        '<div><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.9 9 9 10 5.1-1 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Паспорт качества на партию</div>' +
-        '<div><svg viewBox="0 0 24 24"><path d="M3 10h18M6 3v3M18 3v3"/><path d="M3 6h18v14H3z"/></svg>Отгрузка 1–3 рабочих дня</div>' +
+      '<div class="conf-note">Уточните исполнение — оно попадёт в корзину и в расчёт</div>' +
+      '<div class="conf-bar">' +
+        compRange(p.comp) +
+        sel('elast', 'Эластомер', p.elast) +
+        sel('cure',  'Отверждение', p.cure) +
+        sel('apply', 'Применение', p.apply) +
       '</div>' +
 
       '<div class="p-tabs">' +
-        '<button class="p-tab on" data-pane="about">О товаре</button>' +
-        '<button class="p-tab" data-pane="spec">Характеристики</button>' +
-        '<button class="p-tab" data-pane="pay">Оплата и доставка</button>' +
+        '<button class="p-tab on" data-pane="about">Что выпускается</button>' +
+        '<button class="p-tab" data-pane="spec">Нормы расхода</button>' +
+        '<button class="p-tab" data-pane="pay">Поставка</button>' +
       '</div>' +
 
-      '<div class="p-pane on" id="pane-about"><p>' + D.esc(p.desc) + '</p></div>' +
+      '<div class="p-pane on" id="pane-about">' +
+        '<div class="chips">' + p.purposes.map(function (x) {
+          return '<a class="chip" href="catalog.html?purpose=' + encodeURIComponent(x) + '">' +
+            D.esc(x) + '</a>'; }).join('') + '</div>' +
+      '</div>' +
 
       '<div class="p-pane" id="pane-spec">' +
-        '<div class="spec-row"><span>Артикул</span><b>' + D.esc(p.sku || '—') + '</b></div>' +
-        '<div class="spec-row"><span>Бренд</span><b>DGENERX</b></div>' +
-        '<div class="spec-row"><span>Направление</span><b>' + D.esc(p.cat) + '</b></div>' +
-        '<div class="spec-row"><span>Товарная группа</span><b>' + D.esc(p.sub || '—') + '</b></div>' +
-        '<div class="spec-row"><span>Наличие</span><b>' + (p.stock ? 'В наличии' : 'Под заказ') + '</b></div>' +
+        p.rates.map(function (r) {
+          return '<div class="spec-row"><span>' + D.esc(r.p) + '</span><b>' + D.esc(r.r) + '</b></div>';
+        }).join('') +
+        '<p class="tbl-note">Теоретические нормы по документу «Рекомендации DGENERX». ' +
+        'Фактический расход зависит от основания и условий нанесения.</p>' +
       '</div>' +
 
       '<div class="p-pane" id="pane-pay">' +
-        '<p>Оплата картой или через СБП после подтверждения заказа менеджером. ' +
-        'Доставка по РФ и СНГ транспортными компаниями, самовывоз со склада, ' +
-        'бесплатная доставка в пункты выдачи. Возврат — в течение 14 дней при сохранении упаковки.</p>' +
+        '<p>Отгрузка юридическим лицам по договору, самовывозом со склада; параметры груза и сроки ' +
+        'сообщаются с уведомлением об оплате. Доставка по РФ и СНГ — по запросу. Фасовка: спреи и ампулы, ' +
+        'картриджи и тубы, банки, вёдра, бочки, еврокубы, мешки и биг-бэги.</p>' +
       '</div>' +
     '</div>';
 
-  // галерея
-  var main = document.getElementById('gal-main');
-  D.$$('.thumb').forEach(function (t) {
-    t.addEventListener('click', function () {
-      D.$$('.thumb').forEach(function (x) { x.classList.remove('on'); });
-      t.classList.add('on');
-      main.style.opacity = 0;
-      setTimeout(function () { main.src = p.imgs[+t.dataset.i]; main.style.opacity = 1; }, 180);
+  // ползунок компонентности
+  var range = el('comp-range'), rangeLbl = el('comp-lbl');
+  if (range) {
+    range.addEventListener('input', function () {
+      rangeLbl.textContent = p.comp[+range.value].split(' | ')[0];
     });
-  });
+  }
 
-  // количество + покупка
-  var qty = 1;
-  var qval = document.getElementById('q-val');
-  document.getElementById('q-plus').addEventListener('click', function () { qty++; qval.textContent = qty; });
-  document.getElementById('q-minus').addEventListener('click', function () { if (qty > 1) { qty--; qval.textContent = qty; } });
-  document.getElementById('buy').addEventListener('click', function () {
-    D.addToCart(p.slug, qty);
+  var chosen = function () {
+    var out = {};
+    out.comp = range ? p.comp[+range.value]
+      : (D.$('.fstatic[data-group="comp"]') || {}).dataset ? D.$('.fstatic[data-group="comp"]').dataset.value : '';
+    D.$$('.conf-bar select').forEach(function (s) { out[s.dataset.group] = s.value; });
+    D.$$('.conf-bar .fstatic').forEach(function (d) {
+      if (d.dataset.group !== 'comp') out[d.dataset.group] = d.dataset.value;
+    });
+    return out;
+  };
+
+  el('buy').addEventListener('click', function () {
+    var c = chosen();
+    D.addToSpec({
+      title: p.name + ' · ' + (c.comp || '').split(' | ')[0],
+      note: [c.elast, c.cure, c.apply].filter(Boolean).map(function (v) {
+        return v.split(' | ').pop();
+      }).join(' · '),
+      img: p.img
+    });
     D.openCart(true);
   });
 
-  // табы
   D.$$('.p-tab').forEach(function (t) {
     t.addEventListener('click', function () {
       D.$$('.p-tab').forEach(function (x) { x.classList.remove('on'); });
       D.$$('.p-pane').forEach(function (x) { x.classList.remove('on'); });
       t.classList.add('on');
-      document.getElementById('pane-' + t.dataset.pane).classList.add('on');
+      el('pane-' + t.dataset.pane).classList.add('on');
     });
   });
 
-  // похожие
-  var sim = P.filter(function (x) {
-    return x.slug !== p.slug && (x.sub === p.sub || x.cat === p.cat);
+  // соседние основы с похожим отверждением
+  var sim = K.items.filter(function (x) {
+    return x.slug !== p.slug && x.cure.some(function (c) { return p.cure.indexOf(c) > -1; });
   }).slice(0, 4);
-  document.getElementById('similar').innerHTML = sim.map(D.card).join('');
-  document.getElementById('all-link').href = 'catalog.html?cat=' + encodeURIComponent(p.cat) +
-    (p.sub ? '&sub=' + encodeURIComponent(p.sub) : '');
-  D.observe();
 
-  document.getElementById('footer-cats').innerHTML = ORDER.filter(function (c) { return tree[c]; })
-    .map(function (c) { return '<a href="catalog.html?cat=' + encodeURIComponent(c) + '">' + D.esc(c) + '</a>'; }).join('');
+  el('similar').innerHTML = sim.map(function (it) {
+    return '<article class="card card-lite reveal">' +
+      '<a class="card-media" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' +
+        '<img src="' + D.esc(it.img) + '" alt="" loading="lazy"></a>' +
+      '<div class="card-body"><div class="card-sub">' +
+        it.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') + '</div>' +
+      '<a class="card-name" href="product.html?slug=' + encodeURIComponent(it.slug) + '">' + D.esc(it.name) + '</a>' +
+      '<div class="card-foot"><span class="card-sku">' + it.purposes.length + ' назнач.</span>' +
+      '<button class="card-add" data-spec="' + D.esc(it.slug) + '"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
+      '</div></div></article>';
+  }).join('');
+  el('all-link').href = 'catalog.html';
+
+  var fc = el('footer-cats');
+  if (fc) fc.innerHTML = K.bases.slice(0, 6).map(function (b) {
+    return '<a href="catalog.html?base=' + encodeURIComponent(b) + '">' + D.esc(b) + '</a>';
+  }).join('');
+
+  D.observe();
 })();
 </script>
 </body>

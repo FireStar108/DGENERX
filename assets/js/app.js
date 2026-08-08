@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var P = window.PRODUCTS || [];
+  var P = (window.POLY && window.POLY.items) || [];
 
   /* ------------------------------- утилиты ------------------------------ */
   var money = function (n) { return n.toLocaleString('ru-RU') + ' ₽'; };
@@ -19,13 +19,19 @@
 
   window.DG = { money: money, esc: esc, products: P, qs: qs, $: $, $$: $$ };
 
-  /* --------------------------- дерево категорий ------------------------- */
+  /* --------------------------- разделы меню ----------------------------- */
+  // в меню каталога — только химические основы, тремя колонками
+  var K = window.POLY;
   var tree = {};
-  P.forEach(function (p) {
-    if (!tree[p.cat]) tree[p.cat] = {};
-    var s = p.sub || '';
-    tree[p.cat][s] = (tree[p.cat][s] || 0) + 1;
-  });
+  if (K) {
+    var per = Math.ceil(K.bases.length / 3);
+    for (var c = 0; c < 3; c++) {
+      var part = K.bases.slice(c * per, (c + 1) * per);
+      if (!part.length) continue;
+      tree['Основы ' + (c + 1)] = {};
+      part.forEach(function (b) { tree['Основы ' + (c + 1)][b] = ''; });
+    }
+  }
   window.DG.tree = tree;
 
   /* ------------------------------- тема --------------------------------- */
@@ -106,12 +112,12 @@
   var megaHost = $('#mega');
   if (megaHost) {
     var cats = Object.keys(tree);
-    var cols = cats.slice(0, 3).map(function (c) {
-      var subs = Object.keys(tree[c]).sort(function (a, b) { return tree[c][b] - tree[c][a]; });
-      return '<div class="mega-col"><h5>' + esc(c) + '</h5>' +
+    var cols = cats.slice(0, 3).map(function (c, ci) {
+      var subs = Object.keys(tree[c]);
+      return '<div class="mega-col"><h5>' + (ci === 0 ? 'Основы DGENERX®' : '&nbsp;') + '</h5>' +
         subs.map(function (s) {
-          return '<a class="mega-link" href="catalog.html?cat=' + encodeURIComponent(c) +
-            '&sub=' + encodeURIComponent(s) + '"><span>' + esc(s || 'Прочее') + '</span><i>' + tree[c][s] + '</i></a>';
+          return '<a class="mega-link" href="catalog.html?base=' + encodeURIComponent(s) +
+            '"><span>' + esc(s) + '</span></a>';
         }).join('') + '</div>';
     }).join('');
 
@@ -154,18 +160,21 @@
 
   /* ------------------------------- корзина ------------------------------ */
   var CART_KEY = 'dg_cart_v1';
-  var cart = {};
+  var CUSTOM_KEY = 'dg_spec_custom_v1';
+  var cart = {}, custom = [];
   try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch (e) { cart = {}; }
+  try { custom = JSON.parse(localStorage.getItem(CUSTOM_KEY)) || []; } catch (e) { custom = []; }
 
-  var save = function () { localStorage.setItem(CART_KEY, JSON.stringify(cart)); };
+  var save = function () {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
+  };
   var find = function (slug) { for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i]; return null; };
 
   var count = function () {
-    var n = 0; for (var k in cart) n += cart[k]; return n;
+    var n = custom.length; for (var k in cart) n += cart[k]; return n;
   };
-  var total = function () {
-    var s = 0; for (var k in cart) { var p = find(k); if (p) s += p.price * cart[k]; } return s;
-  };
+  var positions = function () { return Object.keys(cart).length; };
 
   var badge = $('#cart-count');
   var syncBadge = function () {
@@ -180,7 +189,7 @@
     var foot = $('#cart-foot');
     if (!body) return;
     var keys = Object.keys(cart);
-    if (!keys.length) {
+    if (!keys.length && !custom.length) {
       body.innerHTML = '<div class="cart-empty">Корзина пуста<br><br>' +
         '<a class="btn btn-ghost btn-sm" href="catalog.html">Перейти в каталог</a></div>';
       if (foot) foot.style.display = 'none';
@@ -191,15 +200,26 @@
     body.innerHTML = keys.map(function (k) {
       var p = find(k); if (!p) return '';
       return '<div class="cart-item" data-slug="' + esc(k) + '">' +
-        '<img src="' + esc(p.imgs[0]) + '" alt="">' +
+        '<img src="' + esc(p.img) + '" alt="">' +
         '<div><h4>' + esc(p.name) + '</h4>' +
-        '<div class="price">' + money(p.price * cart[k]) + '</div>' +
+        '<div class="price">' + esc(
+            p.comp ? p.comp.map(function (c) { return c.split(' | ')[0]; }).join(' · ') : (p.base || '')
+          ) + '</div>' +
         '<div class="qty"><button data-act="minus">−</button><span>' + cart[k] +
         '</span><button data-act="plus">+</button></div></div>' +
         '<button class="cart-del" data-act="del" aria-label="Удалить">×</button></div>';
     }).join('');
+    // позиции, собранные в конструкторе плит
+    body.innerHTML += custom.map(function (c, i) {
+      return '<div class="cart-item" data-custom="' + i + '">' +
+        '<img src="' + esc(c.img) + '" alt="">' +
+        '<div><h4>' + esc(c.title) + '</h4>' +
+        '<div class="price">' + esc(c.note || '') + '</div></div>' +
+        '<button class="cart-del" data-act="del-custom" aria-label="Удалить">×</button></div>';
+    }).join('');
+
     var t = $('#cart-total');
-    if (t) t.textContent = money(total());
+    if (t) t.textContent = positions() + ' поз.';
     syncBadge();
   };
 
@@ -212,11 +232,17 @@
     t._tm = setTimeout(function () { t.classList.remove('on'); }, 2600);
   };
 
+  window.DG.addToSpec = function (item) {
+    custom.push(item);
+    save(); renderCart();
+    toast('Позиция добавлена в корзину');
+  };
+
   window.DG.addToCart = function (slug, qty) {
     cart[slug] = (cart[slug] || 0) + (qty || 1);
     save(); renderCart();
     var p = find(slug);
-    toast('«' + (p ? p.name : 'Товар') + '» в корзине');
+    toast('«' + (p ? p.name : 'Позиция') + '» в корзине');
   };
 
   var drawer = $('#drawer');
@@ -241,8 +267,12 @@
     cartBody.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]');
       if (!btn) return;
-      var slug = btn.closest('.cart-item').dataset.slug;
+      var row = btn.closest('.cart-item');
       var act = btn.dataset.act;
+      if (act === 'del-custom') {
+        custom.splice(+row.dataset.custom, 1); save(); renderCart(); return;
+      }
+      var slug = row.dataset.slug;
       if (act === 'plus') cart[slug]++;
       if (act === 'minus') { cart[slug]--; if (cart[slug] <= 0) delete cart[slug]; }
       if (act === 'del') delete cart[slug];
@@ -267,28 +297,27 @@
       var items = Object.keys(cart).map(function (k) {
         var p = find(k);
         return (p ? p.name : k) + ' × ' + cart[k];
-      }).join('; ');
-      console.log('Заявка:', {
+      }).concat(custom.map(function (c) { return c.title; })).join('; ');
+      console.log('Запрос КП:', {
         name: $('#f-name').value,
         phone: $('#f-phone').value,
         comment: $('#f-comment').value,
-        items: items,
-        total: total()
+        items: items
       });
-      cart = {}; save(); renderCart();
+      cart = {}; custom = []; save(); renderCart();
       openCart(false);
       orderForm.reset();
       orderForm.classList.remove('on');
       var sum = $('#cart-summary'); if (sum) sum.style.display = '';
       if (toForm) toForm.style.display = '';
-      toast('Заявка отправлена — перезвоним в течение 15 минут');
+      toast('Запрос отправлен — пришлём коммерческое предложение');
     });
   }
 
   syncBadge();
 
   /* --------------------------- карточка товара --------------------------- */
-  window.DG.card = function (p) {
+  window.DG.legacyCard = function (p) {
     return '<article class="card reveal">' +
       '<a class="card-media" href="product.html?slug=' + encodeURIComponent(p.slug) + '">' +
         '<img src="' + esc(p.imgs[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' +
@@ -311,10 +340,10 @@
 
   // общий делегат: добавить в корзину / избранное
   document.addEventListener('click', function (e) {
-    var add = e.target.closest('[data-add]');
+    var add = e.target.closest('[data-add], [data-spec]');
     if (add) {
       e.preventDefault();
-      window.DG.addToCart(add.dataset.add, 1);
+      window.DG.addToCart(add.dataset.add || add.dataset.spec, 1);
       add.classList.add('added');
       setTimeout(function () { add.classList.remove('added'); }, 900);
       return;

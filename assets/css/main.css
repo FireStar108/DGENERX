@@ -777,16 +777,18 @@ canvas.fx-grid {
 }
 
 .ticker-row {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 44px;
-  animation: tickerMove 34s linear infinite;
+  width: max-content;
+  will-change: transform;
 }
 
-.ticker-row span {
+.ticker-row a {
   display: inline-flex;
   align-items: center;
   gap: 44px;
+  transition: color 0.25s ease;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -795,16 +797,32 @@ canvas.fx-grid {
   opacity: 0.78;
 }
 
-.ticker-row span::after {
+.ticker-row a:hover { opacity: 1; color: #fff; }
+
+/* Марки плит в ленте: ступень цвета по плотности материала.
+   Четыре градации — от лёгких плит к самым плотным. */
+.ticker-row a i {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  margin-right: -32px;             /* компенсируем общий gap между элементами */
+  flex: 0 0 auto;
+}
+
+.ticker-row a.tk-d1 i { background: #f0d6ac; }
+.ticker-row a.tk-d2 i { background: #f3a94e; }
+.ticker-row a.tk-d3 i { background: #e2760b; }
+.ticker-row a.tk-d4 i { background: #b4530a; }
+
+.ticker-row a.tk-d1,
+.ticker-row a.tk-d2,
+.ticker-row a.tk-d3,
+.ticker-row a.tk-d4 { color: var(--invert-fg); opacity: 0.9; }
+
+.ticker-row a::after {
   content: '';
   width: 5px; height: 5px;
   border-radius: 50%;
   background: var(--blue);
-}
-
-@keyframes tickerMove {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
 }
 
 /* --------------------------------- Секции ------------------------------- */

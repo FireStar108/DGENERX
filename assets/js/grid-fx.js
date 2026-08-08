@@ -9,8 +9,27 @@
   var CELL = 64;        // шаг базовой сетки, px
   var RADIUS_CELLS = 3; // радиус зоны реакции в ячейках
 
+  // цвет подсветки — из CSS-переменных раздела, чтобы сетка была в его палитре
+  function tone(host, name, fallback) {
+    var v = getComputedStyle(host).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function rgba(hex, a) {
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
   function initGrid(host) {
     if (!host || !window.matchMedia('(hover: hover)').matches) return;
+
+    var C = {
+      line:  tone(host, '--grid-line',  'rgba(13,20,32,0.06)'),
+      dot:   tone(host, '--grid-dot',   'rgba(13,20,32,0.16)'),
+      accent: tone(host, '--grid-accent', '#0a5ff0')
+    };
 
     var canvas = document.createElement('canvas');
     canvas.className = 'fx-grid';
@@ -18,6 +37,7 @@
     var ctx = canvas.getContext('2d');
 
     var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ox = 0, oy = 0;                 // сдвиг сетки: поля слева и справа равны
     var tx = -1e4, ty = -1e4;   // цель — позиция курсора
     var cx = -1e4, cy = -1e4;   // текущая позиция подсветки (догоняет)
     var power = 0, tPower = 0;  // сила эффекта: 0 — курсора нет, 1 — есть
@@ -31,63 +51,42 @@
       canvas.style.width = W + 'px';
       canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // остаток делим поровну — крайние ячейки одинаковые, сетка смотрится ровной
+      ox = Math.round((W % CELL) / 2);
+      oy = Math.round((H % CELL) / 2);
       draw();
     }
 
-    /* ---------------- базовый слой: сетка + контрольные точки ------------ */
+    /* ---------------- базовый слой: ровная сетка без узлов --------------- */
     function drawBase() {
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.strokeStyle = C.line;
       ctx.beginPath();
-      for (var x = 0; x <= W; x += CELL) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
-      for (var y = 0; y <= H; y += CELL) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+      for (var x = ox; x <= W; x += CELL) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); }
+      for (var y = oy; y <= H; y += CELL) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
       ctx.stroke();
-
-      // контрольные точки на пересечениях
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      for (var gx = 0; gx <= W; gx += CELL) {
-        for (var gy = 0; gy <= H; gy += CELL) {
-          ctx.fillRect(gx - 1, gy - 1, 2, 2);
-        }
-      }
     }
 
-    /* ---- зона у курсора: те же линии, только «под током» + узлы ---- */
+    /* ---- зона у курсора: те же линии, только «под током» ---- */
     function drawActive() {
       if (power < 0.01) return;
 
       var R = RADIUS_CELLS * CELL;
-      var i0 = Math.floor((cx - R) / CELL) - 1, i1 = Math.ceil((cx + R) / CELL) + 1;
-      var j0 = Math.floor((cy - R) / CELL) - 1, j1 = Math.ceil((cy + R) / CELL) + 1;
+      var i0 = Math.floor((cx - ox - R) / CELL) - 1, i1 = Math.ceil((cx - ox + R) / CELL) + 1;
+      var j0 = Math.floor((cy - oy - R) / CELL) - 1, j1 = Math.ceil((cy - oy + R) / CELL) + 1;
 
       ctx.save();
-      ctx.lineCap = 'round';
+      ctx.lineCap = 'butt';        // стыки отрезков не наслаиваются, толщина ровная
 
       // 1) отрезки сетки: яркость линии зависит от расстояния её середины до курсора
       for (var i = i0; i <= i1; i++) {
         for (var j = j0; j <= j1; j++) {
-          var x = i * CELL, y = j * CELL;
+          var x = ox + i * CELL, y = oy + j * CELL;
           if (x > W + CELL || y > H + CELL || x + CELL < 0 || y + CELL < 0) continue;
 
           // горизонтальный и вертикальный отрезок ячейки
           segment(x, y, x + CELL, y);
           segment(x, y, x, y + CELL);
-        }
-      }
-
-      // 2) узлы-заклёпки на пересечениях
-      for (var gi = i0; gi <= i1; gi++) {
-        for (var gj = j0; gj <= j1; gj++) {
-          var nx = gi * CELL, ny = gj * CELL;
-          var dn = Math.sqrt((nx - cx) * (nx - cx) + (ny - cy) * (ny - cy)) / R;
-          if (dn > 1) continue;
-          var kn = Math.pow(1 - dn, 1.4) * power;
-          var sz = 2 + kn * 1.6;
-
-          ctx.shadowColor = 'rgba(180,225,255,' + (0.7 * kn).toFixed(3) + ')';
-          ctx.shadowBlur = 7 * kn;
-          ctx.fillStyle = 'rgba(255,255,255,' + (0.85 * kn).toFixed(3) + ')';
-          ctx.fillRect(nx - sz / 2, ny - sz / 2, sz, sz);
         }
       }
 
@@ -100,21 +99,21 @@
       var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       var d = Math.sqrt((mx - cx) * (mx - cx) + (my - cy) * (my - cy)) / R;
       if (d > 1) return;
-      var k = Math.pow(1 - d, 1.6) * power;
+      var k = Math.pow(1 - d, 1.25) * power;   // подсветка держится дальше от курсора
       if (k < 0.02) return;
 
       var grad = ctx.createLinearGradient(x1, y1, x2, y2);
-      grad.addColorStop(0,   'rgba(170,210,255,' + (0.16 * k).toFixed(3) + ')');
-      grad.addColorStop(0.5, 'rgba(226,240,255,' + (0.55 * k).toFixed(3) + ')');
-      grad.addColorStop(1,   'rgba(170,210,255,' + (0.16 * k).toFixed(3) + ')');
+      grad.addColorStop(0,   rgba(C.accent, (0.35 * k).toFixed(3)));
+      grad.addColorStop(0.5, rgba(C.accent, Math.min(1, 1.15 * k).toFixed(3)));
+      grad.addColorStop(1,   rgba(C.accent, (0.35 * k).toFixed(3)));
 
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1;                       // строгая волосяная линия
-      ctx.shadowColor = 'rgba(150,205,255,' + (0.4 * k).toFixed(3) + ')';
-      ctx.shadowBlur = 5 * k;
+      ctx.lineWidth = 1.4;
+      ctx.shadowColor = rgba(C.accent, Math.min(1, 0.85 * k).toFixed(3));
+      ctx.shadowBlur = 9 * k;
       ctx.beginPath();
-      ctx.moveTo(x1 + 0.5, y1 + 0.5);
-      ctx.lineTo(x2 + 0.5, y2 + 0.5);
+      ctx.moveTo(Math.round(x1) + 0.5, Math.round(y1) + 0.5);
+      ctx.lineTo(Math.round(x2) + 0.5, Math.round(y2) + 0.5);
       ctx.stroke();
     }
 
@@ -134,6 +133,12 @@
     }
 
     host.addEventListener('mousemove', function (e) {
+      // над плавающей картинкой и её подложкой сетку не ведём
+      if (e.target.closest && e.target.closest('.dir-plate, .dir-chip, .dir-float')) {
+        tPower = 0;
+        if (!raf) raf = requestAnimationFrame(loop);
+        return;
+      }
       var r = host.getBoundingClientRect();
       tx = e.clientX - r.left;
       ty = e.clientY - r.top;
@@ -148,6 +153,15 @@
     });
 
     window.addEventListener('resize', resize);
+
+    // раздел может смениться на лету — обновляем палитру сетки
+    new MutationObserver(function () {
+      C.line = tone(host, '--grid-line', C.line);
+      C.dot = tone(host, '--grid-dot', C.dot);
+      C.accent = tone(host, '--grid-accent', C.accent);
+      draw();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-dir'] });
+
     resize();
   }
 
