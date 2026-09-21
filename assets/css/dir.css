@@ -8,13 +8,25 @@
    ========================================================================== */
 
 :root {
-  --grid-line:   rgba(10,95,240,0.10);
+  --grid-wipe:   #ffffff;          /* чем гасится узор под подсветкой */
+  --grid-line:   rgba(10,95,240,0.055);
   --grid-dot:    transparent;
   --grid-accent: #0a5ff0;
-  --grid-line: rgba(10,95,240,0.10);
+  --grid-line: rgba(10,95,240,0.055);
 }
 
-/* --------------------------------------------------- Полимеры (синий) */
+/* --------------------------------------------------- Технопарк (графит) */
+:root[data-dir="park"] {
+  --blue:       #2b3746;
+  --blue-deep:  #131c27;
+  --blue-light: #55677d;
+  --blue-glow:  rgba(43,55,70,0.22);
+  --dir-soft:   #eef1f5;
+  --grid-accent: #2b3746;
+  --grid-line:  rgba(43,55,70,0.05);
+}
+
+/* --------------------------------------------------- Материалы (синий) */
 :root[data-dir="chem"] {
   --blue:       #0a5ff0;
   --blue-deep:  #0a3fa8;
@@ -26,13 +38,13 @@
 
 /* --------------------------------------------------- Изделия (рыжий) */
 :root[data-dir="tech"] {
-  --blue:       #e2760b;
-  --blue-deep:  #a8480a;
-  --blue-light: #ff9c3d;
-  --blue-glow:  rgba(226,118,11,0.26);
-  --dir-soft:   #fdf1e3;
-  --grid-accent: #e2760b;
-  --grid-line: rgba(226,118,11,0.10);
+  --blue:       #e27839;
+  --blue-deep:  #a8501f;
+  --blue-light: #f09a63;
+  --blue-glow:  rgba(226,120,57,0.26);
+  --dir-soft:   #fdf0e8;
+  --grid-accent: #e27839;
+  --grid-line: rgba(226,120,57,0.06);
 }
 
 /* --------------------------------------------------- Услуги (зелёный) */
@@ -43,8 +55,33 @@
   --blue-glow:  rgba(15,157,88,0.26);
   --dir-soft:   #e6f7ee;
   --grid-accent: #0f9d58;
-  --grid-line: rgba(15,157,88,0.10);
+  --grid-line: rgba(15,157,88,0.055);
 }
+
+/* ==========================================================================
+   Фирменный узор: общая подложка секций с [data-grid]
+   ========================================================================== */
+[data-grid] { position: relative; }
+
+
+/* ==========================================================================
+   Фирменный узор — подложка секций с [data-grid]
+   ========================================================================== */
+[data-grid] { position: relative; }
+
+[data-grid]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('../img/pattern-tile.png');
+  background-repeat: repeat;
+  opacity: 0.45;                    /* узор виден, но свет поверх читается */
+}
+
+.cta[data-grid] { --grid-wipe: #0d4c8f; }
+.cta[data-grid]::after { opacity: 0.22; }
 
 /* ==========================================================================
    Обложка направления — одинаковая на всех трёх страницах
@@ -232,48 +269,62 @@
    Переключатель направлений в шапке — виден на всех страницах
    ========================================================================== */
 .dir-nav {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
   flex: 0 0 auto;
   padding: 3px;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--bg-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* бегунок: подъезжает под активный пункт, при наведении — под курсор */
+.dir-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(13,20,32,0.12);
+  transition: transform 0.55s var(--ease-out), width 0.55s var(--ease-out);
+  will-change: transform, width;
 }
 
 .dir-nav a {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 12px;
-  border-radius: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--slate);
   white-space: nowrap;
-  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .dir-nav a i {
   width: 8px; height: 8px;
   border-radius: 50%;
   flex: 0 0 auto;
+  transition: transform 0.4s var(--ease-out);
 }
 
+.dir-nav a i.park     { background: #2b3746; }
 .dir-nav a i.chem     { background: #0a5ff0; }
-.dir-nav a i.tech     { background: #e2760b; }
 .dir-nav a i.services { background: #0f9d58; }
+.dir-nav a i.tech     { background: #e27839; }
 
 .dir-nav a:hover { color: var(--ink); }
-
-.dir-nav a.on {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 2px 8px rgba(13,20,32,0.10);
-}
+.dir-nav a:hover i { transform: scale(1.25); }
+.dir-nav a.on { color: var(--ink); }
 
 @media (max-width: 1240px) {
-  .dir-nav a span, .dir-nav a { font-size: 12px; padding: 7px 9px; }
+  .dir-nav a { font-size: 12px; padding: 8px 10px; }
 }
 
 @media (max-width: 940px) { .dir-nav { display: none; } }
@@ -908,3 +959,95 @@ a.chip:hover { background: var(--dir-soft); color: var(--blue); transform: trans
 /* сортировка в каталоге — тот же вид, но по содержимому */
 .cat-top .xsel { width: auto; min-width: 200px; }
 .cat-top .xsel-btn { height: 40px; }
+
+/* Страница-заготовка технопарка: пустое белое полотно между шапкой и подвалом */
+.park-blank {
+  min-height: calc(100svh - var(--header-h) - 340px);
+  padding: calc(var(--header-h) + 60px) 0 80px;
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Кнопка «Заказать звонок» в шапке
+   ========================================================================== */
+.call-btn {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.call-btn svg { width: 15px; height: 15px; }
+
+@media (max-width: 1240px) {
+  .call-btn span, .call-btn { font-size: 0; padding: 0 12px; }   /* остаётся только трубка */
+  .call-btn svg { width: 17px; height: 17px; }
+}
+
+@media (max-width: 940px) { .call-btn { display: none; } }
+
+/* окно заказа звонка */
+.call-pop {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  right: 28px;
+  z-index: 940;
+  width: 320px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 24px 50px rgba(13,20,32,0.22), inset 0 0 0 1px var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-out), visibility 0.3s;
+}
+
+.call-pop.on { opacity: 1; visibility: visible; transform: none; }
+
+.call-pop h4 { font-size: 17px; margin-bottom: 6px; }
+
+.call-pop p {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.call-pop input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.call-pop input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-glow); }
+
+.call-pop .btn { width: 100%; }
+
+.call-pop .note { margin: 12px 0 0; font-size: 11px; line-height: 1.45; color: var(--slate-2); }
+
+.call-pop .close {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 28px; height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  color: var(--slate);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.call-pop .close:hover { background: var(--ink); color: #fff; }

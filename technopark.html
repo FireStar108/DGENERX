@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru" data-dir="park">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGENERX. Научно-производственный технопарк химии и экологии</title>
+<meta name="description" content="DGENERX. Российский научно-производственный технопарк химии и экологии: полимерные материалы, изделия специального назначения и фирменный сервис.">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@200;300;400;500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/dir.css?v=8">
+<link rel="stylesheet" href="assets/css/park.css?v=3">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><img src="assets/img/logo.png" alt="DGENERX"></span>
+      <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
+    </a>
+
+    <nav class="dir-nav" aria-label="Направления технопарка">
+      <span class="dir-pill" aria-hidden="true"></span>
+      <a href="technopark.html" class="on"><i class="park"></i>Технопарк</a>
+      <a href="index.html" class=""><i class="chem"></i>Материалы</a>
+      <a href="services.html" class=""><i class="services"></i>Услуги</a>
+      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
+    </nav>
+
+    <nav class="nav">
+      <div class="nav-item has-mega"><div class="nav-link">Каталог <i class="chev"></i></div></div>
+      <a class="nav-link" href="index.html#consult">Подбор состава</a>
+    </nav>
+
+    <div class="head-acts">
+      <div class="head-slot">
+        <a class="head-phone" href="tel:88001008047">
+          <b>8 (800) 100-80-47</b>
+          <span>Ежедневно, 24/7</span>
+        </a>
+        <form class="head-search" id="head-search" role="search">
+          <input type="search" id="search-input" placeholder="Поиск по каталогу" autocomplete="off">
+        </form>
+      </div>
+      <button class="btn btn-primary btn-sm call-btn" id="call-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Заказать звонок
+      </button>
+      <button class="icon-btn" id="search-btn" aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.5L6 6z"/><path d="M6 6 5.2 3H3"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<div class="mega" id="mega"></div>
+
+<!-- знак летает над всей страницей, стопка слоёв собирается скриптом -->
+<div class="theme-switch" id="theme-switch" role="group" aria-label="Цвет акцента">
+  <button type="button" data-set="bronze" aria-pressed="true" aria-label="Бронза"></button>
+  <button type="button" data-set="amber" aria-pressed="false" aria-label="Рыжий"></button>
+  <button type="button" data-set="azure" aria-pressed="false" aria-label="Синий"></button>
+</div>
+
+<main>
+
+<!-- ============================ Обложка ============================ -->
+<section class="park-hero">
+  <div class="wrap">
+    <div class="park-hero-in">
+      <div>
+        <div class="park-since"><b>2012</b> год основания</div>
+        <h1>Мы создаём <i>полимерную химию</i> специального назначения</h1>
+        <p class="lead">Российский научно-производственный технопарк химии и экологии. Конструкторское бюро и испытательная лаборатория, где материал разрабатывают, а не перепродают.</p>
+        <div class="park-hero-acts">
+          <a class="btn btn-primary" href="#directions" data-logo-kick>Что мы делаем</a>
+          <a class="btn btn-ghost" href="#consult" data-logo-kick>Связаться</a>
+        </div>
+      </div>
+
+      <div class="hero-mark" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Цифры ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-stats stagger park-in" style="--i:0">
+      <div class="park-stat" style="--i:1"><b>2012</b><span>Год основания технопарка</span></div>
+      <div class="park-stat hot" style="--i:2"><b>10 400+</b><span>Розничных и промышленных потребителей</span></div>
+      <div class="park-stat" style="--i:3"><b>16</b><span>Полимерных баз в разработке</span></div>
+      <div class="park-stat" style="--i:4"><b>4</b><span>Логистических хаба по стране</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Кто мы ============================ -->
+<section class="park-sec">
+  <div class="wrap park-in">
+    <div class="park-head">
+      <div class="park-eyebrow">О технопарке</div>
+      <h2>Не склад, а производство полного цикла</h2>
+      <p>Научно-производственный технопарк химии и экологии «Полимер» работает с 2012 года. Внутри одного контура собраны конструкторское бюро, испытательная лаборатория и производственные линии, поэтому рецептура, испытания и выпуск партии не расходятся по разным подрядчикам.</p>
+      <p style="margin-top:18px">Мы делаем водостойкие и термостойкие полимерные композиции, устойчивые к механическим нагрузкам, ультрафиолету и агрессивной химии. Товарный знак № 535817 зарегистрирован 23 февраля 2012 года.</p>
+    </div>
+
+    <div class="park-cols">
+      <div class="park-col">
+        <h4>Конструкторское бюро</h4>
+        <ul>
+          <li>Рецептура под задачу</li>
+          <li>Подбор базы и наполнителей</li>
+          <li>Расчёт режимов нанесения</li>
+          <li>Сопровождение объекта</li>
+        </ul>
+      </div>
+      <div class="park-col">
+        <h4>Испытательная лаборатория</h4>
+        <ul>
+          <li>Адгезия и прочность</li>
+          <li>Стойкость к УФ и химии</li>
+          <li>Термо- и влагостойкость</li>
+          <li>Паспорт на партию</li>
+        </ul>
+      </div>
+      <div class="park-col">
+        <h4>Производство</h4>
+        <ul>
+          <li>Серийные составы</li>
+          <li>Партии под заказ</li>
+          <li>Изделия в размер</li>
+          <li>Фасовка под объект</li>
+        </ul>
+      </div>
+      <div class="park-col">
+        <h4>Принцип</h4>
+        <ul>
+          <li>Покупайте там, где создают</li>
+          <li>Сделано в России</li>
+          <li>Проверено временем</li>
+          <li>Экология в приоритете</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Направления ============================ -->
+<section class="park-sec" id="directions">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">Направления</div>
+      <h2>Три контура технопарка</h2>
+      <p>Материалы, изделия и сервис закрывают задачу целиком: от подбора состава до бригады, которая нанесёт его на объекте.</p>
+    </div>
+
+    <div class="park-dir park-in">
+      <div class="park-dir-num">Материалы</div>
+      <div class="park-dir-txt">
+        <h3>Полимерная химия под задачу</h3>
+        <p>Шестнадцать полимерных баз и восемнадцать форм выпуска. Состав подбирается под основание, нагрузку и режим эксплуатации, а не берётся с полки ближайшим похожим.</p>
+        <ul class="park-dir-list">
+          <li>Полиуретаны, эпоксиды, поликарбамиды</li>
+          <li>Силиконы, силан-силоксаны, фторполимеры</li>
+          <li>MS, STP, SPUR и гибридные полимеры</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="park-dir park-in">
+      <div class="park-dir-num">Изделия</div>
+      <div class="park-dir-txt">
+        <h3>Продукция специального назначения</h3>
+        <p>Модельные плиты и полимерные изделия в индивидуальных размерах и свойствах. Три серии по плотности перекрывают диапазон от лёгкого блока до модельной доски под оснастку.</p>
+        <ul class="park-dir-list">
+          <li>Серийное производство и заказ в размер</li>
+          <li>Готовность к фрезеровке и распиловке</li>
+          <li>Расчёт режимов резания под ваш инструмент</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="park-dir park-in">
+      <div class="park-dir-num">Сервис</div>
+      <div class="park-dir-txt">
+        <h3>Технолог рядом с объектом</h3>
+        <p>Материал без правильного нанесения не работает. Поэтому технопарк держит собственную службу поддержки, технадзор и монтажные бригады.</p>
+        <ul class="park-dir-list">
+          <li>Консультация технолога без лимита обращений</li>
+          <li>Выезд на объект и контроль работ</li>
+          <li>Разработка состава под нестандартную задачу</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Полимерные базы ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">Сырьевые базы</div>
+      <h2>Шестнадцать полимерных основ</h2>
+      <p>Каждая база даёт свой набор свойств: одна держит удар, другая ультрафиолет, третья остаётся эластичной на морозе. Выбор базы задаёт поведение материала на годы вперёд.</p>
+    </div>
+    <div class="park-chips stagger park-in">
+      <span class="park-chip" style="--i:0">Алкиды</span>
+      <span class="park-chip" style="--i:1">Полиуретаны</span>
+      <span class="park-chip" style="--i:2">Эпоксиды</span>
+      <span class="park-chip" style="--i:3">Поликарбамиды</span>
+      <span class="park-chip" style="--i:4">Метилметакрилаты</span>
+      <span class="park-chip" style="--i:5">Уретандиметакрилаты</span>
+      <span class="park-chip" style="--i:6">Цианакрилаты</span>
+      <span class="park-chip" style="--i:7">Полиэфирдиметакрилаты</span>
+      <span class="park-chip" style="--i:8">Силиконы</span>
+      <span class="park-chip" style="--i:9">Силан-силоксаны</span>
+      <span class="park-chip" style="--i:10">Фторполимеры</span>
+      <span class="park-chip" style="--i:11">Фторсиликоны</span>
+      <span class="park-chip" style="--i:12">MS полимеры</span>
+      <span class="park-chip" style="--i:13">STP полимеры</span>
+      <span class="park-chip" style="--i:14">SPUR полимеры</span>
+      <span class="park-chip" style="--i:15">Гибридные полимеры</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Формы выпуска ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">Формы выпуска</div>
+      <h2>От пропитки до конструкционной пены</h2>
+      <p>Одна и та же база выходит в разных формах. Форма определяет способ нанесения и толщину слоя, а свойства остаются заданными рецептурой.</p>
+    </div>
+    <div class="park-cols stagger park-in">
+      <div class="park-col">
+        <h4>Защита основания</h4>
+        <ul><li>Пропитки</li><li>Грунтовки</li><li>Грунт-эмали</li><li>Лаки</li><li>Краски</li><li>Эмали</li></ul>
+      </div>
+      <div class="park-col">
+        <h4>Полы и выравнивание</h4>
+        <ul><li>Полы</li><li>Стяжки</li><li>Шпатлёвки</li><li>Полимочевины</li><li>Мастики</li></ul>
+      </div>
+      <div class="park-col">
+        <h4>Соединение и герметизация</h4>
+        <ul><li>Герметики</li><li>Клей-герметики</li><li>Клеи</li><li>Инъекции</li></ul>
+      </div>
+      <div class="park-col">
+        <h4>Литьё и заполнение</h4>
+        <ul><li>Смолы</li><li>Компаунды</li><li>Пены</li></ul>
+      </div>
+      <div class="park-col">
+        <h4>Работаем по основаниям</h4>
+        <ul><li>Бетон, металл, алюминий</li><li>Дерево, стекло, керамика</li><li>Пластик, карбон, композиты</li><li>Поролон и пенопласт</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Методы ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">Технологии</div>
+      <h2>Шесть способов положить материал</h2>
+      <p>Способ нанесения закладывается в рецептуру заранее: у состава под напыление и под ручное нанесение разная вязкость и время жизни.</p>
+    </div>
+    <div class="park-methods stagger park-in">
+      <div class="park-method" style="--i:0"><b>Ручное нанесение</b><span>Кисть, валик, шпатель. Ремонт, малые площади, сложная геометрия.</span></div>
+      <div class="park-method" style="--i:1"><b>Автоматическое нанесение</b><span>Линия наносит слой с постоянной толщиной на потоке.</span></div>
+      <div class="park-method" style="--i:2"><b>Пултрузия</b><span>Протяжка армирующего волокна через связующее. Профили постоянного сечения.</span></div>
+      <div class="park-method" style="--i:3"><b>Литьё</b><span>Заливка в форму. Изделия сложной геометрии и монолитные блоки.</span></div>
+      <div class="park-method" style="--i:4"><b>Напыление</b><span>Двухкомпонентная установка. Большие площади и бесшовное покрытие.</span></div>
+      <div class="park-method" style="--i:5"><b>Инъектирование</b><span>Подача под давлением в трещины, швы и полости конструкции.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Сервис ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">Служба сопровождения</div>
+      <h2>Технопарк не заканчивается на отгрузке</h2>
+    </div>
+    <div class="park-serv stagger park-in">
+      <div class="park-serv-row">
+        <b>Техподдержка</b>
+        <p>Вопрос-ответ по составу, основанию и режиму работ. Без лимита обращений и без оплаты за консультацию.</p>
+        <em>Бесплатно</em>
+      </div>
+      <div class="park-serv-row">
+        <b>Технадзор</b>
+        <p>Технолог в аренду. Выезд на объект, контроль подготовки основания и соблюдения технологии нанесения.</p>
+        <em>По объекту</em>
+      </div>
+      <div class="park-serv-row">
+        <b>Шефмонтаж</b>
+        <p>Полимер-монтаж силами собственных бригад. Берём работы целиком, от подготовки до сдачи покрытия.</p>
+        <em>Под ключ</em>
+      </div>
+      <div class="park-serv-row">
+        <b>Разработка под заказ</b>
+        <p>Состава с нужными свойствами нет на рынке. Конструкторское бюро разрабатывает рецептуру и выпускает партию.</p>
+        <em>От задачи</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ География ============================ -->
+<section class="park-sec">
+  <div class="wrap">
+    <div class="park-head park-in">
+      <div class="park-eyebrow">География</div>
+      <h2>Четыре хаба, одно плечо доставки</h2>
+      <p>Склады разнесены по стране, поэтому партия уходит с ближайшего к объекту, а не едет через всю Россию.</p>
+    </div>
+    <div class="park-geo stagger park-in">
+      <div class="park-hub" style="--i:0"><b>Москва</b><span>Центральная Россия</span></div>
+      <div class="park-hub" style="--i:1"><b>Киров</b><span>Восточная Россия, головная площадка</span></div>
+      <div class="park-hub" style="--i:2"><b>Краснодар</b><span>Южная Россия</span></div>
+      <div class="park-hub" style="--i:3"><b>Новосибирск</b><span>Сибирь</span></div>
+    </div>
+    <p class="park-reach park-in">Поставляем в Россию, страны Балтии, Кавказ, Восточную Европу и Центральную Азию.</p>
+  </div>
+</section>
+
+<!-- ============================ Контакты ============================ -->
+<section class="park-sec" id="consult">
+  <div class="wrap">
+    <div class="park-contact park-in">
+      <div>
+        <h2>Расскажите задачу</h2>
+        <p class="lead">Опишите основание, нагрузку и условия эксплуатации. Технолог подберёт базу и форму выпуска, а если готового решения нет, поставит задачу конструкторскому бюро.</p>
+        <div class="park-hero-acts">
+          <a class="btn btn-primary" href="tel:88001008047" data-logo-kick>8 (800) 100-80-47</a>
+          <a class="btn btn-ghost" href="mailto:welcome@dgenerx.com" data-logo-kick>welcome@dgenerx.com</a>
+        </div>
+      </div>
+      <dl class="park-req">
+        <div><dt>Полное название</dt><dd>Научно-производственный технопарк химии и экологии «Полимер»</dd></div>
+        <div><dt>Юридический адрес</dt><dd>610006, Киров, Северное кольцо, 23</dd></div>
+        <div><dt>ОГРН</dt><dd>1231800016821</dd></div>
+        <div><dt>ИНН</dt><dd>1800006420</dd></div>
+        <div><dt>Товарный знак</dt><dd>№ 535817 от 23.02.2012</dd></div>
+        <div><dt>Режим работы</dt><dd>Ежедневно, круглосуточно</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark"><img src="assets/img/logo-white.png" alt="DGENERX"></span>
+          <span class="logo-txt"><strong>DGENERX</strong><span>Chem Tech</span></span>
+        </a>
+        <p>Российский научно-производственный технопарк химии и экологии.</p>
+      </div>
+      <div><h5>Каталог</h5><div id="footer-cats"></div></div>
+      <div>
+        <h5>Покупателю</h5>
+        <a href="https://retail.dgenerx.com/delivery" target="_blank" rel="noopener">Доставка</a>
+        <a href="https://retail.dgenerx.com/payment" target="_blank" rel="noopener">Оплата</a>
+        <a href="https://retail.dgenerx.com/return" target="_blank" rel="noopener">Возврат</a>
+        <a href="https://retail.dgenerx.com/guarantee" target="_blank" rel="noopener">Гарантия</a>
+      </div>
+      <div class="footer-contact">
+        <h5>Связь</h5>
+        <b>8 (800) 100-80-47</b><span>Ежедневно, круглосуточно</span>
+        <a href="mailto:welcome@dgenerx.com">welcome@dgenerx.com</a>
+      </div>
+    </div>
+    <div class="footer-bot"><div>© 2026 DGENERX Chem Tech</div></div>
+  </div>
+</footer>
+
+<div class="call-pop" id="call-pop">
+  <button class="close" id="call-close" type="button" aria-label="Закрыть">×</button>
+  <h4>Заказать звонок</h4>
+  <p>Оставьте номер — технолог перезвонит в рабочее время и уточнит задачу.</p>
+  <form id="call-form">
+    <input type="text" id="call-name" placeholder="Имя и компания" required>
+    <input type="tel" id="call-phone" placeholder="+7 (___) ___-__-__" required>
+    <button class="btn btn-primary" type="submit">Жду звонка</button>
+    <p class="note">Отправляя заявку, вы соглашаетесь с политикой обработки персональных данных.</p>
+  </form>
+</div>
+
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Корзина</h3>
+    <button class="icon-btn" id="cart-close" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot">
+    <div id="cart-summary"><div class="cart-total"><span>Итого</span><b id="cart-total">0 ₽</b></div></div>
+    <button class="btn btn-primary" id="to-form">Запросить КП</button>
+    <form class="order-form" id="order-form">
+      <input type="text" id="f-name" placeholder="Ваше имя" required>
+      <input type="tel" id="f-phone" placeholder="Телефон" required>
+      <textarea id="f-comment" rows="2" placeholder="Комментарий к заказу"></textarea>
+      <button class="btn btn-primary" type="submit">Отправить заявку</button>
+      <p class="form-note">Менеджер свяжется для подтверждения состава заказа и оплаты.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script src="assets/js/pattern-figures.js?v=1"></script>
+<script src="assets/js/grid-fx.js?v=8"></script>
+<script src="assets/js/polymers.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/select.js?v=8"></script>
+<script src="assets/js/strip.js?v=8"></script>
+<script src="assets/js/park.js?v=3"></script>
+<script>
+(function () {
+  var D = window.DG, K = window.POLY, host = document.getElementById('footer-cats');
+  if (host && K) host.innerHTML = K.bases.slice(0, 6).map(function (b) {
+    return '<a href="catalog.html?base=' + encodeURIComponent(b) + '">' + D.esc(b) + '</a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -232,6 +232,8 @@
     t._tm = setTimeout(function () { t.classList.remove('on'); }, 2600);
   };
 
+  window.DG.toast = toast;
+
   window.DG.addToSpec = function (item) {
     custom.push(item);
     save(); renderCart();
@@ -561,4 +563,75 @@
       if (!searchInput.value) setSearch(false);
     });
   }
+})();
+
+/* ==========================================================================
+   Переключатель разделов: бегунок едет под активный пункт,
+   а при наведении — под тот, на который смотрит курсор.
+   ========================================================================== */
+(function () {
+  var nav = document.querySelector('.dir-nav');
+  if (!nav) return;
+
+  var pill = nav.querySelector('.dir-pill');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var active = nav.querySelector('a.on') || links[0];
+  if (!pill || !active) return;
+
+  function moveTo(el) {
+    pill.style.width = el.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('mouseenter', function () { moveTo(a); });
+  });
+
+  nav.addEventListener('mouseleave', function () { moveTo(active); });
+  window.addEventListener('resize', function () { moveTo(active); });
+
+  // ширина шрифта может доехать позже — ставим бегунок после загрузки
+  moveTo(active);
+  window.addEventListener('load', function () { moveTo(active); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTo(active); });
+})();
+
+/* ==========================================================================
+   Заказ звонка из шапки
+   ========================================================================== */
+(function () {
+  var btn = document.getElementById('call-btn');
+  var pop = document.getElementById('call-pop');
+  if (!btn || !pop) return;
+
+  var form = document.getElementById('call-form');
+  var close = document.getElementById('call-close');
+
+  function show(v) {
+    pop.classList.toggle('on', v);
+    if (v) setTimeout(function () { document.getElementById('call-name').focus(); }, 120);
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    show(!pop.classList.contains('on'));
+  });
+
+  close.addEventListener('click', function () { show(false); });
+  pop.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  document.addEventListener('click', function () { show(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    // здесь должна быть отправка в CRM или на почту
+    console.log('Заказ звонка:', {
+      name: document.getElementById('call-name').value,
+      phone: document.getElementById('call-phone').value
+    });
+    form.reset();
+    show(false);
+    if (window.DG && window.DG.toast) window.DG.toast('Заявка принята — перезвоним');
+  });
 })();

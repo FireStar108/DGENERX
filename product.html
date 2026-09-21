@@ -21,9 +21,11 @@
     </a>
 
     <nav class="dir-nav" aria-label="Направления технопарка">
-      <a href="index.html" class="on"><i class="chem"></i>Полимеры</a>
-      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
+      <span class="dir-pill" aria-hidden="true"></span>
+      <a href="technopark.html" class=""><i class="park"></i>Технопарк</a>
+      <a href="index.html" class="on"><i class="chem"></i>Материалы</a>
       <a href="services.html" class=""><i class="services"></i>Услуги</a>
+      <a href="plates.html" class=""><i class="tech"></i>Изделия</a>
     </nav>
 
     <nav class="nav">
@@ -41,6 +43,10 @@
         <input type="search" id="search-input" placeholder="Поиск по каталогу" autocomplete="off">
       </form>
       </div>
+      <button class="btn btn-primary btn-sm call-btn" id="call-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Заказать звонок
+      </button>
       <button class="icon-btn" id="search-btn" aria-label="Поиск">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
@@ -106,6 +112,18 @@
   </div>
 </footer>
 
+<div class="call-pop" id="call-pop">
+  <button class="close" id="call-close" type="button" aria-label="Закрыть">×</button>
+  <h4>Заказать звонок</h4>
+  <p>Оставьте номер — технолог перезвонит в рабочее время и уточнит задачу.</p>
+  <form id="call-form">
+    <input type="text" id="call-name" placeholder="Имя и компания" required>
+    <input type="tel" id="call-phone" placeholder="+7 (___) ___-__-__" required>
+    <button class="btn btn-primary" type="submit">Жду звонка</button>
+    <p class="note">Отправляя заявку, вы соглашаетесь с политикой обработки персональных данных.</p>
+  </form>
+</div>
+
 <div class="drawer-bg" id="drawer-bg"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
@@ -133,6 +151,7 @@
   <span id="toast-text"></span>
 </div>
 
+<script src="assets/js/pattern-figures.js?v=1"></script>
 <script src="assets/js/grid-fx.js?v=8"></script>
 <script src="assets/js/polymers.js?v=8"></script>
 <script src="assets/js/app.js?v=8"></script>

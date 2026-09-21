@@ -6,13 +6,26 @@
 
 
 :root[data-dir="tech"] {
-  --orange:      #e2760b;
-  --orange-deep: #a8480a;
+  --orange:      #e27839;
+  --orange-deep: #a8501f;
 }
 
 /* ---------------------------------------------- обложка и типографика */
 :root[data-dir="tech"] .wordmark span { color: var(--orange); }
 :root[data-dir="tech"] .claims li::before { color: var(--orange); }
+
+/* --- сетка на обложке рыжая, а не серо-белая ---
+   pattern-tile.png сам по себе почти белый (#e4e9ed), поэтому берём его
+   маской, а цвет заливаем акцентом направления. */
+:root[data-dir="tech"] .dir-hero[data-grid]::after {
+  background-image: none;
+  background-color: var(--grid-accent, var(--orange));
+  -webkit-mask-image: url('../img/pattern-tile.png');
+          mask-image: url('../img/pattern-tile.png');
+  -webkit-mask-repeat: repeat;
+          mask-repeat: repeat;
+  opacity: 0.5;
+}
 
 :root[data-dir="tech"] .plates-hero::before {
   background-image:
@@ -25,11 +38,11 @@
 :root[data-dir="tech"] .mark i.mb { background: var(--orange); }
 :root[data-dir="tech"] .mark i.wb { background: var(--orange-deep); }
 
-:root[data-dir="tech"] table.spec tbody tr:hover td { background: #fdf3e8; }
+:root[data-dir="tech"] table.spec tbody tr:hover td { background: #fdf1ea; }
 
 :root[data-dir="tech"] .formula {
   border-left-color: var(--orange);
-  background: #fdf3e8;
+  background: #fdf1ea;
 }
 
 /* ---------------------------------------------- поля ввода */
@@ -37,7 +50,7 @@
 :root[data-dir="tech"] .order-form input:focus,
 :root[data-dir="tech"] .order-form textarea:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 4px rgba(226,118,11,0.12);
+  box-shadow: 0 0 0 4px rgba(226,120,57,0.12);
 }
 
 /* ---------------------------------------------- блок заявки */
